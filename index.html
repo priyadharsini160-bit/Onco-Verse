@@ -1,0 +1,645 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>OncoVerse | Research Arcade</title>
+<style>
+*{box-sizing:border-box}body{--bg:#090c19;--panel:#121629;--txt:#f6f6ff;--dim:#b3bad5;--line:#2b3149;--accent:#baabff;--mint:#68e5d3;margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,sans-serif}body.light{--bg:#f5f4ff;--panel:white;--txt:#1c1935;--dim:#514e6a;--line:#d9daf0;--accent:#6040be;--mint:#08776b}
+button,a,input{font:inherit;cursor:pointer;color:inherit}button{border:1px solid var(--line);background:transparent;border-radius:10px;padding:9px 15px;font-weight:550;font-size:14px}button:hover,button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}:focus-visible{outline:3px solid #f69251;outline-offset:3px}header,main,footer{width:min(1220px,94%);margin:auto}header,.flex,nav,.controls{display:flex;align-items:center;gap:10px}header{height:77px;border-bottom:1px solid var(--line)}.logo{font-size:25px;font-weight:720;letter-spacing:-1px;display:flex;align-items:center;margin-right:auto;gap:9px}.logo span{color:var(--accent)}nav button{border:0;color:var(--dim)}nav button[aria-pressed=true],.chip{background:color-mix(in srgb,var(--accent) 13%,transparent)}#theme{font-size:21px;padding:4px 11px;margin-left:10px}.flex{justify-content:space-between;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1,h2{font-size:clamp(30px,3.1vw,44px);letter-spacing:-1.5px;line-height:1.18}p,footer,small{color:var(--dim)}.intro{margin:29px 0 22px}.intro p{margin-top:6px}.tag{color:var(--mint);font:bold 12px/1.5 monospace;letter-spacing:1.6px;text-transform:uppercase}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}article,.viewer{border-radius:22px;border:1px solid var(--line);overflow:hidden}article{padding:clamp(20px,2.6vw,38px);background:var(--panel);display:flex;flex-direction:column;gap:20px}.viewer{position:relative;background:radial-gradient(ellipse,#24275b 0%,#10152f 57%,#0c1023);height:600px;color:white}.viewer:before{content:"";position:absolute;inset:0;background:radial-gradient(#869aff35 1px,transparent 1px) 0 0/24px 24px;pointer-events:none}.viewer .tag{color:#89eadd;position:absolute;top:19px;left:22px;pointer-events:none}canvas{width:100%;height:91%;touch-action:pan-y;cursor:grab;position:relative}canvas:active{cursor:grabbing}.controls{position:absolute;bottom:13px;left:0;width:100%;justify-content:center;color:#c3cce9;font-size:13px}.controls button{padding:6px 12px;border-color:#454969}.pin{position:absolute;transform:translateY(-50%);color:#dae2ff;background:#141d3b;border-color:#495377;border-radius:24px;padding:6px 14px;min-width:80px}.pin[aria-pressed=true],.pin:hover{background:#77ead8;color:#0a1930;border-color:#9af9ea;box-shadow:0 0 22px #50ffde36}.steps{display:flex;border-bottom:1px solid var(--line);justify-content:space-between}.steps button{border:none;padding:11px 2px;border-radius:0;color:var(--dim)}.steps button[aria-pressed=true]{border-bottom:2px solid var(--accent);color:var(--accent)}h3{font-size:22px;letter-spacing:-.5px;margin-bottom:6px}.chip{display:inline-block;color:var(--accent);font:bold 14px monospace;border-radius:7px;padding:6px 10px;margin-right:6px}.box{border-radius:14px;background:var(--bg);padding:18px;font-size:15px}.box p{margin-top:6px}.primary,.primary:hover{background:#bcaaff;color:#19142d;border-color:transparent;padding:12px 20px}a{color:var(--accent);font-size:14px}.bottom{margin-top:auto}footer{padding:21px 0 32px;font-size:13px}.answers button{display:block;width:100%;text-align:left;margin-top:12px}[hidden]{display:none!important}.lab{max-width:780px;margin:30px auto}input{width:100%;accent-color:#a087ff}.lab canvas{height:235px;background:#0a1025;border-radius:16px;cursor:default}.lab .flex{gap:5px}
+@media(max-width:930px){.grid{grid-template-columns:1fr}.viewer{height:min(590px,110vw)}header{height:auto;flex-wrap:wrap;padding:10px 0}nav{width:100%;order:3;justify-content:space-between;gap:1px}nav button{padding:8px 3px;font-size:13px}.intro{margin:17px 0}.viewer .tag{font-size:10px;left:10px;top:9px}.pin{font-size:12px;padding:6px;min-width:62px}.steps button{font-size:13px}.controls{bottom:5px}.controls button{padding:4px 10px}.intro p{font-size:14px}}
+</style>
+<header><div class=logo role="button" id=logoHome tabindex=0 onkeydown="if(event.key==='Enter')this.click()"><svg width="38" height="42" viewBox="-24 -24 48 48" fill="none" stroke="currentColor" stroke-width="2"><ellipse rx="11" ry="22" transform="rotate(43)" stroke="#64d3c7"/><ellipse rx="11" ry="22" transform="rotate(-43)" stroke="#ad8dff"/><circle r="4" fill="#ad8dff" stroke="none"/></svg><div>Onco<span>Verse</span></div></div><div id=top><button>All</button><button>Explore</button><button>Research</button><button>Play</button></div><div id=tools><button id=sound aria-pressed=false aria-label="Toggle sound">♩ <span>Sound off</span></button><button id=desk>Saved</button><button id=homebtn>Home</button></div><button id="showlearn" aria-expanded="false">Learn</button><nav id="learn"><button>Anatomy</button><button>Cell lab</button><button>Challenge</button><button>Ribbon Atlas</button></nav><button id=theme aria-label="Light mode" aria-pressed=false>☼</button></header>
+<main><div id="hub" hidden>
+<div id="feature">
+<canvas id="backdrop" aria-hidden="true"></canvas><div id="lead"><div class="eyebrow" id="genre"></div><h1 id="gamename"></h1><p id="blurb"></p><div class="actions"><button id="launch"></button><button id="shuffle">Next ›</button></div></div>
+</div>
+<div class="flex shelfhead"><h2 id="shelftitle">All activities</h2><div class="actions"><button aria-label="Previous activity" id="rew">‹</button><button aria-label="Next activity" id="fwd">›</button></div></div>
+<div id="rail"></div>
+<div class="flex" id="tips"><span>← → Browse &nbsp; · &nbsp; Enter to open &nbsp; · &nbsp; Esc for home</span><span id="history"></span></div>
+</div>
+<div id="arena" hidden><article><div class="flex"><span class="tag">Base Rush &nbsp; / &nbsp; DNA pairing</span><button id="again">Restart</button></div>
+<div class="flex"><b id="rounds"></b><b id="points"></b></div><div class="rail"><div id="meter"></div></div>
+<h1 id="prompt"></h1><div id="strand"></div><div id="keys"></div><div id="response" aria-live="polite"></div><button id="continue" class="primary" hidden>Continue →</button><small>Match each DNA base with its complementary partner directly below it. A pairs with T, and C pairs with G. Use the letter keys or tap a base. No timer.</small></article></div>
+<style>
+body{--bg:#050817;--panel:#10182d;--line:#273655;--accent:#a9c4ff;--mint:#6de7fa;background:radial-gradient(ellipse at 80% 0%,#172b54,transparent 60%),var(--bg);min-height:100vh;background-attachment:fixed}
+header,main,footer{width:min(1380px,92%)}header{height:78px;border:0}header .logo{margin-right:3vw;cursor:pointer}#showlearn,#learn,#tabs,#theme{display:none!important}
+#top{display:flex;gap:6px;align-items:center}#top button{border:none;border-radius:30px;color:var(--dim);padding:9px 18px}#top button[aria-pressed=true],#top button:hover{color:white;background:#ffffff18}
+#tools{display:flex;align-items:center;gap:10px;margin-left:auto}#tools button{border-radius:24px;padding:9px 15px}#sound{display:flex;gap:6px;align-items:center}#tools #homebtn{background:#edf4ff;color:#0b1432}
+#feature{height:clamp(360px,31vw,460px);position:relative;border:1px solid #a6c4ff32;overflow:hidden;border-radius:25px;background:#0d1230;isolation:isolate}
+#backdrop{position:absolute;width:100%;height:100%;cursor:default;inset:0;z-index:-2}#feature:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090e23fb 0%,#090e23e6 28%,#090e2300 69%)}
+#lead{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:100%;padding:0 5%;gap:17px}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#9de6ff}
+#gamename{font-size:clamp(44px,5vw,80px);letter-spacing:-.06em;line-height:1.06;max-width:65%}
+#lead p{max-width:min(43%,460px);color:#d2dbf5;font-size:17px}
+#lead button{border-radius:50px;font-size:16px;padding:13px 28px;color:white;background:#ffffff14;border:1px solid #ffffff46}#lead #launch{background:white;color:#10162c;padding:13px 34px;font-weight:700}#lead button:hover{box-shadow:0 0 22px #9cb5ff62}
+.shelfhead{margin:25px 0 12px}.shelfhead h2{font-size:24px;letter-spacing:-.6px}.shelfhead button{border-radius:50%;width:36px;height:36px;padding:0;font-size:23px;line-height:1}
+#rail{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:6px 4px 10px;scroll-snap-type:x proximity}
+#rail button{position:relative;flex:none;width:clamp(164px,15.5vw,237px);aspect-ratio:1.15;border-radius:18px;overflow:hidden;padding:0;text-align:left;scroll-snap-align:start;scroll-margin:5px;transition:transform .2s;color:white;background:#141932}
+#rail button:hover{transform:translateY(-4px)}#rail canvas{cursor:pointer;position:absolute;inset:0;width:100%;height:100%}
+#rail button[aria-pressed=true]{outline:2px solid white;outline-offset:2px}#rail button:focus-visible{outline:3px solid #79ecff}
+#rail button span{position:absolute;bottom:0;left:0;right:0;padding:48px 13px 13px;background:linear-gradient(transparent,#070c20f7);font-size:16px;line-height:1.18}#rail small{display:block;text-transform:uppercase;font:10px/2 monospace;letter-spacing:1.5px;color:#b4dcff}
+#tips{font-size:13px;color:var(--dim);padding:12px 0}footer{border-top:1px solid var(--line);margin-top:16px}
+#arena article{max-width:800px;margin:3vh auto;background:linear-gradient(135deg,#14254a,#191331)}#arena h1{font-size:32px}#arena .rail{margin:0}#arena .rail div{transition:width .2s}#keys,#strand{display:flex;gap:10px;justify-content:center}#strand{padding:25px 0}
+#strand span,#keys button{width:70px;border-radius:15px;padding:14px 2px;font-size:30px;text-align:center;font-weight:bold;background:#0508179c}#strand span{display:grid;color:white;gap:10px}#strand b{border-top:2px dashed #ffffff47;color:var(--mint)}#strand span.now{outline:2px solid #85ebff}#keys button{width:22%;border-color:currentColor}#keys button:hover{background:#ffffff1f}#response{min-height:28px;color:#cfd8ff}
+@media(max-width:960px){header{height:auto;flex-wrap:wrap}#top{order:4;width:100%;justify-content:center}#top button{padding:8px 12px}#tools{gap:5px}#tools button{font-size:12px;padding:7px 10px}header .logo{margin:0}#lead p{max-width:58%;font-size:15px}#lead button,#lead #launch{font-size:14px;padding:11px 19px}}
+@media(max-width:600px){#feature{height:420px}#feature:before{background:linear-gradient(0deg,#080c20 0%,#080c20ec 39%,transparent 78%)}#lead{justify-content:flex-end;padding:20px;gap:10px}#gamename{max-width:100%;font-size:36px}#lead p{max-width:100%;font-size:14px}.eyebrow{font-size:10px}#rail button{width:148px}#rail{gap:12px}#rail button span{font-size:14px}#tips span:first-child{display:none}#sound span{display:none}#tools button{padding:7px 9px}.shelfhead{margin-top:18px}#top{gap:0}#top button{font-size:13px}#strand{gap:5px}#strand span{font-size:22px}#arena article{padding:16px}}
+@media print{header,#hub,#arena{display:none!important}body{background:white;--bg:white;--panel:white;--txt:black;--dim:#333;--line:#ddd;--mint:#066;--accent:#436}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div id=tabs><button><b>01</b>Genome Lab</button><button><b>02</b>Gene Expression</button><button><b>03</b>Protein Explorer</button><button><b>04</b>Cancer Analytics</button><button><b>05</b>Genomic Ethics</button><button><b>06</b>Workspace <span id=ncount>0</span></button></div>
+<section><div class=intro><h1>Explore cancer by organ</h1><p>Select an organ to follow the journey from cell changes to treatment.</p></div>
+<div class=grid><div class=viewer><canvas id=bodymap aria-label="Rotatable schematic of six organs. Use the labelled buttons to select an organ."></canvas><div class=tag>3D anatomy</div><div id=pins></div><div class=controls><button aria-label="Rotate left" id=left>↶</button>Drag to rotate<button id=reset>Front view</button><button aria-label="Rotate right" id=right>↷</button></div></div>
+<article><div aria-live=polite><div class=tag id=counter></div><h2 id=cancer></h2></div><div class=steps><button>Origin</button><button>Genetics</button><button>Diagnosis</button><button>Treatment</button></div>
+<div aria-live=polite><h3 id=question></h3><p id=story></p></div><div class=box><div class=tag id=hint></div><p id=extra></p></div><button id=linked>Compare this cohort in Research →</button><div class="bottom flex"><a id=ref target=_blank rel=noopener>NCI source →</a><button class=primary id=next></button></div></article></div></section>
+<section hidden><article class=lab><div class=tag>Cell lab · simplified simulation</div><h2>How does a cell population grow?</h2><p>Compare two groups starting with 8 cells each. The teal group replaces lost cells. The violet group gains cells each round. Move the slider to see how small differences accumulate.</p><canvas id=cells aria-label="Two groups of cells compared below"></canvas><div class=flex id=counts aria-live=polite></div><label for=round>Growth rounds <strong id=val></strong></label><input type=range min=0 max=8 value=4 id=round><div class=flex><button id=restart>Reset</button><button class=primary id=advance>Next round →</button></div><div class=box>Each round adds 50% to the violet population, rounded to the nearest whole cell. Real tumours vary in growth, blood supply and cell loss. This model cannot predict a person’s cancer.</div><a href=https://www.cancer.gov/about-cancer/understanding/what-is-cancer target=_blank rel=noopener>NCI · How cancer develops ↗</a></article></section>
+<section hidden><article class=lab><div class=tag id=progress></div><h2 id=quiz></h2><div class=answers></div><div class=box id=why aria-live=polite></div><button id=more class=primary>Next question →</button></article></section>
+<section id="awareness" hidden>
+<style>
+#awareness{--tone:color-mix(in srgb,var(--c) 50%,white);--tint:color-mix(in srgb,var(--c) 16%,var(--panel));padding:24px 0;display:grid;gap:21px}
+#awareness h1{margin:5px 0 8px}#awareness h2{font-size:26px;letter-spacing:-.8px}
+#awareness .tag,#awareness .topic svg{color:var(--tone)}
+#tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+#tiles button{background:var(--panel);display:grid;justify-items:center;gap:8px;padding:16px 2px;border-radius:16px;position:relative}
+#tiles button[aria-pressed=true]{color:var(--tone);border-color:var(--tone);background:var(--tint);box-shadow:0 0 18px color-mix(in srgb,var(--c) 18%,transparent)}
+#tiles button[aria-pressed=true]:after{position:absolute;right:8px;top:5px;content:"✓"}
+#tiles button:hover{border-color:var(--tone)}
+#awareness .intro{display:flex;gap:18px;align-items:center;margin:0}
+#awareness .seal{background:var(--tint);width:80px;height:80px;flex:none;border-radius:50%;display:grid;place-items:center}
+#awareness article{padding:25px;gap:16px}
+#awareness .grid{border-top:1px solid var(--line);padding-top:20px;gap:26px}
+#awareness .topic{display:flex;gap:9px;font-size:19px}
+#awareness p{margin-top:5px}#awareness .chip{margin:9px 7px 0 0;padding:5px 10px;color:var(--tone);border-radius:8px}
+#awareness .note,#awareness small{font-size:14px}
+#awareness details{border-bottom:1px solid var(--line);padding:13px 0}
+#awareness summary{color:var(--txt)}#ethics{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#options{display:grid;gap:10px}#options button{text-align:left}
+#feedback{background:var(--bg);padding:16px;border-radius:13px}
+#results .track{background:var(--line);margin:6px 0 12px}#results .track div{height:9px;background:var(--tone)}#awareness .refs a{margin-right:15px;display:inline-block}
+@media(max-width:920px){#tiles{grid-template-columns:repeat(4,1fr);gap:7px}#ethics{grid-template-columns:1fr}#awareness article{padding:16px}#awareness .seal{display:none}#tiles button{font-size:clamp(11px,3vw,14px)}#tiles svg{height:42px}}
+</style>
+<div><div class=tag>Explore / Cancer awareness</div><h1>Ribbon Atlas</h1><p>Choose a ribbon to explore risk factors, signs, screening and genes. For education only. Not medical advice.</p></div>
+<div id=tiles></div><article id=profile aria-live=polite></article>
+<div class=actions><button id=related>Compare cohorts →</button><button onclick="openActivity(0)">Explore anatomy →</button></div>
+<div id=myths><h2>Common cancer myths</h2><div id="claims"></div><p>Read more in the <a target="_blank" rel="noopener" href="https://www.cancer.gov/about-cancer/causes-prevention/risk/myths">NCI guide to cancer myths</a>.</p></div>
+<div id="ethics"><article class="panel"><div class="tag">Fictional case 01</div><h2>Does earlier consent cover AI?</h2><p>A hospital has 10,000 tumour genomes, records of DNA from cancer cells. Years ago, patients agreed to “research use”. A team now wants to train an AI model to predict treatment response. The form did not mention AI.</p><p><strong>You sit on the review panel. What would you recommend?</strong></p><div id="options"></div><div id="feedback" aria-live="polite">Choose a response to explore the consequences. Try another to compare.</div></article>
+<article class="panel"><div class="tag">Bias simulation · fictional data</div><h2>Who gets missed by the average?</h2><p>Imagine a test set of 1,000 cases from two hospitals. The model is correct for 90% of cases at A and 60% at B. Change the share from B while keeping both accuracy rates fixed.</p><br><label for="share"><b>Hospital B’s share of test cases</b></label>
+<input type="range" min="5" max="95" step="5" value="10" id="share"><div id="results" aria-live="polite"></div><p>The gap stays at 30 percentage points. Changing who appears in a test set changes the headline score without improving either group’s results. Investigate differences in data quality, care and patient selection before drawing conclusions.</p><p class="note">These examples use no patient records or measured TCGA results. Hospital groups do not stand in for genetic ancestry. Read the ICMR and genomic privacy resources below.</p></article></div>
+<div class=refs>
+<a target="_blank" rel="noopener" href="https://www.who.int/news-room/fact-sheets/detail/cancer">WHO · Cancer</a><a target="_blank" rel="noopener" href="https://www.cancer.gov/types">NCI · Cancer types</a><a target="_blank" rel="noopener" href="https://www.cancer.gov/publications/pdq/information-summaries/screening">NCI · Screening</a><a target="_blank" rel="noopener" href="https://www.icmr.gov.in/ethical-guidelines-for-application-of-artificial-intelligence-in-biomedical-research-and-healthcare">ICMR · AI ethics in healthcare</a><a target="_blank" rel="noopener" href="https://www.genome.gov/about-genomics/policy-issues/Privacy">NHGRI · Genomic privacy</a></div></section>
+<section id="research">
+<style>
+#research{padding:28px 0}#research h1{margin:7px 0}#research h2{font-size:23px;letter-spacing:-.5px}.work{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);gap:16px;margin:20px 0}.work article,#research article{padding:24px;gap:16px}.work label{display:block;min-width:0;font-size:13px;color:var(--dim)}select{display:block;width:100%;font:inherit;color:var(--txt);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:11px;margin-top:5px;text-overflow:ellipsis}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.num{font-size:28px;font-weight:650;letter-spacing:-1px}.teal{color:var(--mint)}.purple{color:var(--accent)}.bars{display:grid;grid-template-columns:132px 1fr 80px;gap:12px;align-items:center;font-size:14px}.bars strong{text-align:right}.rail{background:var(--line);border-radius:3px;height:8px;margin:4px 0}.rail div{background:var(--mint);height:100%;border-radius:3px}.rail+.rail div{background:var(--accent)}#plot{display:grid;gap:12px}#plot small{font-size:13px}.scroll{overflow:auto;max-height:430px}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:12px 8px;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:var(--panel);color:var(--dim)}th:first-child,td:first-child{text-align:left}td button{padding:6px 10px}summary{cursor:pointer;color:var(--accent);font-weight:600}#research details{font-size:14px}#research details p{margin:10px 0}#research input{width:auto;max-width:100%;font-size:14px}.flag{color:var(--mint)}.small{font-size:14px}.work .box{font-size:14px}.work .box p{margin:6px 0}.work .box strong{font-size:18px}.work p{font-size:15px}#research button:disabled{opacity:.6}#research .actions{display:flex;flex-wrap:wrap;gap:8px}#research .actions button{padding:10px 13px}#research .tag{letter-spacing:1px}
+@media(max-width:960px){.work{grid-template-columns:1fr}nav{flex-wrap:wrap}#research article{padding:16px}.bars{grid-template-columns:94px 1fr 60px;font-size:12px;gap:6px}.pair{gap:7px}.num{font-size:24px}#plot small{font-size:11px}nav button{font-size:12px}}
+@media print{header,footer,button,#importer,.scroll button{display:none!important}body{--bg:white;--panel:white;--line:#ddd;--txt:black;--dim:#333;--mint:#026859;--accent:#6040be;print-color-adjust:exact}.scroll{overflow:visible;max-height:none}.work{display:block}article{overflow:visible;margin:10px 0}tr,.bars,.box{break-inside:avoid}}
+</style>
+<div class=flex><div><div class=tag id=dataset></div><h1>Who’s in the dataset?</h1><p>Compare the ancestry groups represented in two cancer cohorts.</p></div><div class=actions><button id=saveethics>Save to workspace</button><button id=download class=primary>Export results ↓</button><button id=print>Print / PDF</button></div></div>
+<div class=work><article><div class=pair>
+<label><b class=teal>● Cohort A</b><select id=first></select></label>
+<label><b class=purple>◆ Reference B</b><select id=second></select></label></div>
+<div class=flex><div class=pair style="flex:1"><div><span class="num teal" id=na></span> <small>cases</small></div><div><span class="num purple" id=nb></span> <small>cases</small></div></div><button id=swap aria-label="Swap cohorts">⇄ Swap</button></div>
+<div class=flex><h2>Share of cases</h2><small>Scale 0–100%</small></div><div id=plot></div>
+<small>Each pair shows A above B. Counts appear below each label. Percentages use the full cohort as the denominator.</small>
+</article><article><div class=flex><h2>Compare one group</h2><span class=tag>A − B</span></div><label>Study ancestry category<select id=group></select></label>
+<div id=insight aria-live=polite></div>
+<details open><summary>Check the calculation</summary><p id=math></p></details>
+<details><summary>What can I conclude?</summary><p>The comparison describes the study sample. Differences can reflect recruitment sites, inclusion rules, data quality or other factors. To assess underrepresentation, choose a relevant target population and comparable categories.</p><p>Genetic ancestry is continuous. The paper grouped it into broad categories. These labels do not determine race, nationality or individual risk. South Asian is not a count of Indian participants.</p></details>
+<div class=box id=source></div>
+</article></div>
+<article><div class=flex><div><h2 id=ranktitle></h2><p class=small>Sorted by share, highest first. Choose a code to set cohort A.</p></div><button id=rankcsv>Export ranking ↓</button></div><div class=scroll><table><thead><tr><th>Cohort</th><th>Group count</th><th>Total</th><th>Share</th></tr></thead><tbody id=ranking></tbody></table></div>
+<details id=importer><summary>Analyse your own aggregate CSV</summary><p>Download the input table, replace the counts and load it here. Use the same columns and category definitions. Enter at least two distinct, non-overlapping cohorts. Only use public aggregate counts. Never enter names, participant IDs or individual records.</p><div class=actions><button id=template>Download input CSV</button><button id=restore>Restore TCGA</button></div><p>Use a short cohort code and name without commas or quotes. Enter whole counts and a matching total. Files stay in this tab and disappear on reload.</p><input id=file type=file aria-label="Aggregate CSV" accept=".csv"><p id=status role=status></p></details></article>
+</section>
+<style>
+#tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:18px 0 0}
+#tabs button{text-align:left;padding:12px;background:var(--panel);font-size:14px}#tabs b{display:block;color:var(--mint);font:12px monospace;margin-bottom:6px}#tabs [aria-pressed=true]{background:var(--accent);color:var(--bg)}#tabs [aria-pressed=true] b{color:inherit}#learn{display:none}header.show #learn{display:flex}
+.module{padding:28px 0}.module h1{margin:5px 0 8px}.module h2{font-size:24px;letter-spacing:-.6px}.module .work{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+textarea{display:block;width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);padding:14px;border-radius:12px;font:14px/1.65 monospace;resize:vertical;margin:7px 0;overflow-wrap:anywhere}
+input[type=file]{font-size:13px}input::file-selector-button{border:0;padding:8px;border-radius:6px;background:var(--line);color:var(--txt);cursor:pointer}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.err{color:var(--accent);font-size:14px}.dna{font:15px/1.6 monospace;letter-spacing:2px;overflow-wrap:anywhere}.dna mark{background:#77ead8;color:#10102a}.module label{font-size:14px}.module article{min-width:0}.module .scroll{max-height:370px}.module .box{overflow-wrap:anywhere}#mol{height:365px;background:radial-gradient(#24264c,#0c1024);border-radius:14px;touch-action:none}#runs article{margin-top:16px}.line{display:grid;grid-template-columns:115px 1fr 85px;align-items:center;gap:8px;font-size:14px;margin:12px 0}.line strong{text-align:right}.line .rail{height:14px}.module small{display:block}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--mint);color:var(--bg);padding:12px;border-radius:10px;z-index:10}#toast:empty{display:none}
+@media(max-width:960px){#tabs{grid-template-columns:repeat(3,1fr)}#tabs button{font-size:12px;padding:8px}.module .work{grid-template-columns:minmax(0,1fr)}header.show #learn{order:5}.module article{padding:15px}.line{grid-template-columns:82px 1fr 66px;font-size:12px}.logo{font-size:20px}#theme{margin:0}.module{padding:19px 0}}
+@media print{#tabs,.actions,#toast,.err,input,textarea{display:none!important}.module .scroll{max-height:none}#runs article{page-break-before:auto;break-inside:auto}}
+</style>
+<section hidden class=module>
+<div class=tag>01 / Genome lab</div><h1>Compare DNA sequences</h1><p>Find substitutions in two equal-length DNA sequences. Use public or synthetic sequences only.</p>
+<div class=work><article><div class=flex><h2>Sequence pair</h2><button id=exdna>Practice pair</button></div>
+<label>Reference<textarea rows=3 id=refseq></textarea><input type=file accept=".fa,.fasta,.txt" id=fa1></label>
+<label>Comparison<textarea rows=3 id=altseq></textarea><input type=file accept=".fa,.fasta,.txt" id=fa2></label>
+<small>One FASTA record or plain DNA per field, up to 50,000 bases. Use A, C, G, T or N. Pre-align the sequences to the same starting position and orientation. Gaps and indels are unsupported.</small>
+<button class=primary id=compare>Compare sequences →</button><div class=err id=dnaerror role=status></div></article>
+<article id=dnaout></article></div></section>
+<section hidden class=module>
+<div class=tag>02 / Gene expression</div><h1>Compare expression across groups</h1><p>Explore changes in average gene expression using normalised, non-negative values on a linear scale.</p>
+<div class=work><article><div class=flex><h2>Expression matrix</h2><button id=exrna>Practice CSV</button></div>
+<label>Paste a CSV or choose a file<textarea id=matrix rows=10></textarea><input type=file id=csvin accept=".csv"></label>
+<small>Use gene symbols and at least two columns per group. Start column names with A_ or B_. Use up to 500 genes and 20 columns of measurements. No sample identifiers or raw patient records.</small><button class=primary id=runrna>Generate heatmap →</button><div class=err id=rnaerror role=status></div></article><article id=rnaout></article></div></section>
+<section hidden class=module>
+<div class=tag>03 / Protein explorer</div><h1>Inspect a protein in 3D</h1><p>Rotate a protein backbone and measure the straight-line distance between two alpha carbons.</p>
+<div class=work><article><div class=flex><h2 id=proteinname></h2><button id=p53>Load p53</button></div>
+<p id=proteininfo></p><label>Open a public PDB structure<input type=file id=pdb accept=".pdb,.ent"></label><small>First model and first protein chain only. Up to 3,000 Cα atoms. This trace omits side chains, DNA, ligands and missing residues.</small>
+<div class=pair><label>Residue A<select id=atom1></select></label><label>Residue B<select id=atom2></select></label></div>
+<div class=box aria-live=polite id=distance></div><div class=actions id=proteinbtn></div><div id=perror class=err role=status></div></article>
+<article><canvas id=mol aria-label="Three-dimensional alpha carbon trace with highlighted residues A and B"></canvas><div class=flex><button id=turnL>↶ Left</button><button id=turnU>Tilt</button><button id=turnR>Right ↷</button><button id=homeview>Reset</button></div><small>Drag to rotate. Colour follows residue order from violet to teal. Highlighted points mark the measured pair. Distance alone does not establish an interaction.</small></article></div></section>
+<section hidden class=module>
+<div class=tag>04 / Cancer analytics</div><h1>Compare population statistics</h1><p>Choose a published dataset and compare two entries within it.</p>
+<div class=work><article><label>Dataset<select id=statmode><option>India · New cancer cases, 2024</option><option>US · Female breast cancer survival, 2016–2022</option></select></label>
+<div class=pair><label>Entry A<select id=stat1></select></label><label>Entry B<select id=stat2></select></label></div>
+<div class=box id=contrast aria-live=polite></div><p id=context></p><div id=statbtn class=actions></div></article>
+<article><h2 id=charttitle></h2><div id=statbars></div><small id=caption></small></article></div></section>
+<section hidden class=module>
+<div class=tag>06 / Research workspace</div><h1>Research notebook</h1><p>Save results from any module to compile a report. This notebook is held in memory only. Download it before closing or refreshing.</p>
+<div class=actions style="margin-top:18px"><button class=primary id=report>Download report ↓</button><button id=printall>Print / PDF</button><button id=clearall>Clear notebook</button></div><div id=runs></div>
+</section>
+<div id=toast role=status></div>
+</main><footer class=flex><span>For education only. Not medical advice. No personal or health data collected.</span><span>Illustrative anatomy · Not to scale</span></footer>
+<script>
+const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)]
+const organs=[
+['Brain','Malignant glioma','brain/patient/adult-brain-treatment-pdq','Some brain cancers arise from cells related to glia, which normally support nerve cells. A growing tumour can disrupt nearby brain functions.','IDH1 IDH2','Changes in the IDH genes can alter how a cell processes nutrients. These changes help specialists classify certain gliomas.','MRI shows the location of a suspected tumour. When safe, doctors collect tissue during surgery or a biopsy to study its cells and molecular features.','Depending on the type and location, treatment may include surgery, radiation and chemotherapy. Protecting movement, speech and other functions shapes the plan.'],
+['Lungs','Lung cancer','lung/patient/non-small-cell-lung-treatment-pdq','Lung adenocarcinoma often begins in cells that make substances such as mucus in the outer parts of the lung. Changes can allow these cells to keep dividing when they would normally stop.','EGFR ALK','EGFR helps cells respond to growth signals. Certain changes can leave this signal switched on. Some tumours carry a rearrangement involving ALK instead.','A CT scan can show a suspicious area. A sample of cells or tissue can confirm the cancer type. Tests on the tumour may reveal a change that a drug can target.','Some localised tumours can be removed surgically or treated with radiation. Other options include chemotherapy, immunotherapy and targeted drugs for specific tumour changes.'],
+['Liver','Liver cancer','liver/what-is-liver-cancer/treatment','Hepatocellular carcinoma starts in the main working cells of the liver. Long-term liver injury can lead to cycles of cell loss and repair that increase the opportunity for DNA changes.','TP53 CTNNB1','TP53 helps control how cells respond to damage. CTNNB1 affects signals that guide cell growth. Researchers study changes in both genes in liver tumours.','In people at high risk, characteristic patterns on specialised CT or MRI scans can sometimes establish the diagnosis. Other cases may need a biopsy.','Liver function matters alongside tumour size and spread. Options can include surgery, transplantation, local destruction of tumour tissue or medicines such as immunotherapy.'],
+['Stomach','Stomach cancer','stomach/treatment','Most stomach cancers begin in gland cells in the inner lining. Long-lasting inflammation, sometimes linked to infection with H. pylori bacteria, can contribute to changes over many years.','ERBB2','Extra copies of ERBB2 can lead to too much HER2 protein on the cell surface. Some stomach cancers show this feature, which can influence treatment options.','A doctor passes a thin camera through the mouth to inspect the stomach and collect tissue. A pathologist looks for cancer cells, and scans help assess spread.','Some very early cancers can be removed through an endoscope. Other options include surgery, chemotherapy and, for selected tumours, targeted drugs or immunotherapy.'],
+['Kidneys','Kidney cancer','kidney/patient/kidney-treatment-pdq','Renal cell carcinoma starts in the lining of tiny tubes inside the kidney. These tubes normally help adjust the water and other substances that leave the body in urine.','VHL','In many clear cell kidney cancers, loss of VHL function affects how cells sense oxygen. This can increase signals that encourage new blood vessels to grow.','CT or MRI scans help doctors examine a kidney mass. A biopsy is useful in selected cases. Sometimes tissue is examined after surgery.','Surgery may remove the tumour while preserving part of the kidney. For advanced disease, treatment can include immunotherapy and drugs that block growth signals.'],
+['Colon','Colon cancer','colorectal/patient/colon-treatment-pdq','Many colon cancers start in the inner lining as small growths called polyps. Some polyps accumulate changes over years and may eventually invade deeper tissue.','APC KRAS','APC helps control how cells renew the intestinal lining. Changes in APC can remove a brake on growth. KRAS changes can affect growth signals and the choice of certain drugs.','A colonoscopy allows doctors to inspect the bowel and take a tissue sample. A pathologist checks for cancer. Imaging can help determine how far it has spread.','Surgery is common for localised disease. Chemotherapy may follow in some stages. For advanced disease, tumour tests can guide the use of targeted drugs or immunotherapy.']]
+let organ=1,step=0,angle=0
+function read(){
+let [name,title,path,origin,genes,gene,dx,tx]=organs[organ]
+$('counter').textContent=name+' · Lesson '+(step+1)+' of 4'
+$('cancer').textContent=title
+$('question').textContent=['Where does it begin?','What changes inside the cell?','How do doctors identify it?','What guides treatment?'][step]
+$('story').textContent=[origin,gene,dx,tx][step]
+$('hint').textContent=['Genes to explore','Key distinction','Diagnosis and staging','Keep in mind'][step]
+$('extra').innerHTML=[genes.split(' ').map(g=>'<span class=chip>'+g+'</span>').join('')+'<br>Open Genetics to see how these genes relate to this cancer.','A change found in tumour cells is not necessarily inherited. A gene name alone cannot tell you someone’s risk.','Diagnosis identifies the disease. Staging describes its extent. Brain tumours are usually described by type and grade instead.','The same organ can develop several types of cancer. Specialists consider the exact type, test results, overall health and patient preferences.'][step]
+$('ref').href='https://www.cancer.gov/types/'+path
+$('next').textContent=['Explore genetics','Explore diagnosis','Explore treatment','Try the challenge'][step]+' →'
+all('.steps button').forEach((b,i)=>b.setAttribute('aria-pressed',step===i))
+all('.pin').forEach((b,i)=>b.setAttribute('aria-pressed',organ===i))
+}
+all('.steps button').forEach((b,i)=>b.onclick=()=>{step=i;read()})
+$('next').onclick=()=>{if(step===3)return page(2);step++;read()}
+// Project a mesh of elliptical cross sections onto a rotating view.
+const mesh=[]
+function surface(id,rows,density=44){
+let grid=[]
+for(let j=0;j<rows.length-1;j++){
+let a=rows[j],b=rows[j+1],n=Math.ceil((b[0]-a[0])/3)
+for(let k=0;k<n;k++){
+let [y,x,w,d,z=0]=a.map((v,i)=>v+(b[i]-v)*k/n)
+grid.push(Array.from({length:density+1},(_,l)=>{
+let t=2*Math.PI*l/density,f=id===0?1+.06*Math.sin(t*9+y*.25):1
+return [x+f*w*Math.cos(t),y,z+f*d*Math.sin(t)]}))
+}}
+mesh.push({id,grid})}
+surface(-1,[[11,0,2,3],[14,0,18,20],[24,0,33,34],[45,0,40,45],[71,0,38,43],[97,0,28,34],[108,0,19,25],[132,0,23,25],[148,0,64,35],[157,0,98,48],[182,0,102,58],[218,0,98,62],[256,0,88,59],[308,0,78,52],[342,0,76,56],[398,0,96,63],[432,0,100,61],[470,0,89,48],[482,0,65,44]],80)
+for(let s of [-1,1]){
+surface(-1,[[156,94,2,4],[164,105,20,26],[186,115,25,28],[229,125,23,26],[290,139,17,18],[315,147,19,21],[385,168,12,13],[405,172,13,12],[430,178,16,9],[459,185,4,4]].map(([y,x,w,d])=>[y,s*x,w,d]),28)
+surface(0,[[18,9,1,3],[25,14,12,25],[43,17,17,38],[58,16,16,36],[68,13,10,23],[71,10,3,12]].map(([y,x,w,d])=>[y,s*x,w,d]))
+surface(1,[[153,32,2,4],[162,33,14,17],[183,38,25,29],[214,41,30,38],[237,47,28,34],[250,54,21,25],[259,66,4,9]].map(([y,x,w,d])=>[y,s*x,w,d,6]))
+surface(4,[[290,54,2,4],[298,53,12,12],[313,57,15,14],[324,60,12,13],[340,55,15,13],[351,52,8,9],[354,51,2,4]].map(([y,x,w,d])=>[y,s*x,w,d,-32]))
+surface(5,[[348,49,5,6],[359,54,12,11],[408,53,11,12],[421,51,10,8],[431,49,2,3]].map(([y,x,w,d])=>[y,s*x,w,d,20]))
+}
+surface(2,[[239,-38,3,3,22],[251,-28,36,17,22],[266,-17,57,24,22],[279,-25,47,25,22],[298,-45,22,18,22],[308,-57,4,4,22]])
+surface(3,[[258,40,3,4,10],[267,42,15,15,10],[289,42,22,20,10],[308,32,24,18,10],[318,19,27,12,10],[326,14,9,4,10]])
+surface(5,[[345,0,46,4,20],[351,0,56,10,20],[363,0,56,11,20],[369,0,46,3,20]])
+surface(5,[[411,43,10,5,20],[420,30,25,10,20],[430,16,24,11,20],[440,3,11,10,20],[455,0,8,7,20]])
+let anchors=[[16,42,22],[48,205,26],[-44,270,28],[38,299,28],[-55,329,-24],[48,385,28]],labels=[60,165,215,289,350,410]
+function select(i){organ=i;step=0;read();draw();if(innerWidth<=930)document.querySelector('article').scrollIntoView({block:'nearest'})}
+organs.forEach(([name],i)=>{let b=document.createElement('button');b.className='pin';b.textContent=name;b.onclick=()=>select(i);$('pins').append(b)})
+function setup(el){
+let w=el.clientWidth,h=el.clientHeight,r=Math.min(2,devicePixelRatio)
+el.width=w*r;el.height=h*r;let g=el.getContext('2d');g.scale(r,r);return [g,w,h]}
+let targets=[]
+function draw(){
+let [g,w,h]=setup($('bodymap'));if(!w)return
+let sc=Math.min(w/425,h/500),c=Math.cos(angle),s=Math.sin(angle)
+function proj([x,y,z]){return [w/2+sc*(x*c+z*s),h/2+(y-245)*sc]}
+g.globalCompositeOperation='lighter'
+for(let {id,grid} of mesh){
+let active=id===organ,body=id<0
+g.strokeStyle=body?'#658ef6':active?'#38ffe3':'#ad80ff'
+g.lineWidth=body?.65:1;g.globalAlpha=body?.22:active?.53:.32
+g.beginPath()
+grid.forEach((row,i)=>row.forEach((pt,j)=>{
+let [x,y]=proj(pt);if(j===0)g.moveTo(x,y);else g.lineTo(x,y)
+if(i&&j%2===0){g.lineTo(...proj(grid[i-1][j]));g.moveTo(x,y)}
+}))
+g.stroke()
+if(!body){let [x,y]=proj(grid[Math.floor(grid.length/2)][0]),r=sc*(id===1?68:41),gl=g.createRadialGradient(x,y,1,x,y,r);gl.addColorStop(0,active?'#00ffd8':'#985bff');gl.addColorStop(1,'transparent');g.fillStyle=gl;g.globalAlpha=.29;g.fillRect(x-r,y-r,2*r,2*r)}
+}
+g.globalAlpha=1;g.globalCompositeOperation='source-over'
+targets=anchors.map(proj)
+all('.pin').forEach((b,i)=>{
+let [x,y]=targets[i],right=i!==2&&i!==4,yy=h/2+(labels[i]-245)*sc,edge=right?w-12-b.offsetWidth:12+b.offsetWidth
+b.style.top=yy+'px';b.style.left=(right?edge:12)+'px'
+g.strokeStyle=i===organ?'#74ffe1':'#9a9fc5';g.beginPath();g.moveTo(x,y);g.lineTo((x+edge)/2,yy);g.lineTo(edge,yy);g.stroke();g.fillStyle=g.strokeStyle;g.beginPath();g.arc(x,y,4,0,7);g.fill();g.beginPath();g.arc(x,y,8,0,7);g.stroke()})
+}
+let drag=null,map=$('bodymap')
+map.onpointerdown=e=>{drag=[e.clientX,angle];map.setPointerCapture(e.pointerId)}
+map.onpointermove=e=>{if(drag){angle=drag[1]+(e.clientX-drag[0])/100;draw()}}
+map.onpointercancel=()=>drag=null
+map.onpointerup=e=>{if(drag&&Math.abs(e.clientX-drag[0])<5){let d=targets.map(([x,y])=>Math.hypot(x-e.offsetX,y-e.offsetY)),m=Math.min(...d);if(m<32)select(d.indexOf(m))}drag=null}
+$('left').onclick=()=>{angle-=Math.PI/6;draw()};$('right').onclick=()=>{angle+=Math.PI/6;draw()};$('reset').onclick=()=>{angle=0;draw()}
+function lab(){
+let [g,w,h]=setup($('cells'));if(!w)return
+let r=+$('round').value,n=8;for(let i=0;i<r;i++)n=Math.round(n*1.5)
+$('val').textContent=r;$('counts').innerHTML='<b>Balanced · 8 cells</b><b>Growing · '+n+' cells</b>'
+;[8,n].forEach((count,j)=>{for(let i=0;i<count;i++){let a=i*2.4,d=Math.sqrt(i)*Math.min(w/65,6.8),x=w*(.25+.5*j)+Math.cos(a)*d,y=h/2+Math.sin(a)*d
+g.fillStyle=j?'#ac82ff':'#67ebda';g.beginPath();g.arc(x,y,Math.min(w/120,5.4),0,7);g.fill();g.strokeStyle='#252750';g.stroke();g.fillStyle='#272147';g.beginPath();g.arc(x,y,1.5,0,7);g.fill()}})
+$('advance').disabled=r===8;$('advance').textContent=r===8?'Complete':'Next round →'}
+$('round').oninput=lab;$('advance').onclick=()=>{$('round').stepUp();lab()};$('restart').onclick=()=>{$('round').value=0;lab()}
+let q=0,score=0
+function quiz(){
+let questions=[[
+['What can IDH testing help specialists do?',['Classify certain gliomas','Measure tumour size'],0,'IDH changes are molecular clues. Imaging helps estimate size.'],
+['What can happen when certain EGFR changes occur?',['All lung cells stop growing','Growth signals can stay switched on'],1,'An altered receptor can keep sending growth signals.'],
+['Why does liver function matter when planning treatment?',['The remaining liver must still do essential work','It identifies every DNA change'],0,'Doctors consider how well the liver works alongside the extent of cancer.'],
+['What can extra ERBB2 copies lead to?',['More HER2 protein','A guaranteed cure'],0,'HER2 testing can inform the choice of some targeted medicines.'],
+['Which process can be disrupted by loss of VHL function?',['Digestion in the stomach','Cellular oxygen sensing'],1,'Altered oxygen sensing can promote signals for new blood vessels.'],
+['What can a change in APC disrupt?',['Airflow through the lungs','Control of intestinal cell renewal'],1,'Loss of growth control can contribute to polyp formation.']
+][organ],['A tumour has a DNA change. Was it inherited?',['Yes, always','The tumour result alone cannot tell us'],1,'Many changes arise during life. Inherited risk requires separate assessment.'],['Why can two people with the same cancer receive different treatments?',['Tumour features and individual health can differ','Only the organ matters'],0,'The cancer type, extent, biomarkers and personal circumstances all help guide decisions.']]
+$('more').hidden=q<3
+if(q===3){$('progress').textContent='Challenge complete';$('quiz').textContent=score+' / 3 correct';document.querySelector('.answers').replaceChildren();$('why').textContent='Choose another organ in Anatomy to explore its biology.';$('more').textContent='Play again';return}
+let [t,a,k,e]=questions[q];$('progress').textContent='Question '+(q+1)+' / 3';$('quiz').textContent=t;$('why').textContent='Choose an answer to reveal the explanation.'
+document.querySelector('.answers').innerHTML=a.map(x=>'<button>'+x+'</button>').join('')
+all('.answers button').forEach((b,i)=>b.onclick=()=>{if(i===k)score++;$('why').textContent=(i===k?'Correct. ':'The answer is “'+a[k]+'”. ')+e;all('.answers button').forEach(x=>x.disabled=true);$('more').hidden=false;$('more').textContent=q===2?'See score':'Next question →'})}
+$('more').onclick=()=>{if(++q>3)q=score=0;quiz()}
+function page(i){view(i);active(i);all('section').forEach((x,j)=>x.hidden=i!==j);all('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));if(i===0)draw();if(i===1)lab();if(i===2){q=score=0;quiz()}scrollTo(0,0)}
+all('nav button').forEach((b,i)=>b.onclick=()=>page(i))
+$('theme').onclick=()=>{let on=document.body.classList.toggle('light');$('theme').textContent=on?'☾':'☼';$('theme').setAttribute('aria-pressed',on)}
+onresize=()=>{draw();lab()};read();
+const published=[["ACC","Adrenocortical Carcinoma",82,2,0,2,0,0,86],["BLCA","Bladder Urothelial Carcinoma",329,21,1,43,2,0,396],["BRCA","Breast Invasive Carcinoma",811,180,5,53,8,1,1058],["CESC","Cervical Squamous Cell Carcinoma and Endocervical Adenocarcinoma",208,31,1,22,0,0,262],["CHOL","Cholangiocarcinoma",30,2,0,2,0,0,34],["COAD","Colon Adenocarcinoma",343,58,0,12,0,0,413],["DLBC","Lymphoid Neoplasm Diffuse Large B-cell Lymphoma",23,0,0,15,1,0,39],["ESCA","Esophageal Carcinoma",126,4,0,44,0,0,174],["GBM","Glioblastoma Multiforme",292,37,0,2,1,0,332],["HNSC","Head and Neck Squamous Cell Carcinoma",439,50,6,7,5,1,508],["KICH","Kidney Chromophobe",56,4,0,1,1,0,62],["KIRC","Kidney Renal Clear Cell Carcinoma",306,54,2,7,1,0,370],["KIRP","Kidney Renal Papillary Cell Carcinoma",207,63,0,6,1,0,277],["LAML","Acute Myeloid Leukemia",125,14,0,2,0,0,141],["LGG","Brain Lower Grade Glioma",455,23,4,10,3,0,495],["LIHC","Liver Hepatocellular Carcinoma",179,18,0,162,1,1,361],["LUAD","Lung Adenocarcinoma",416,52,1,9,0,0,478],["LUSC","Lung Squamous Cell Carcinoma",455,29,0,11,0,0,495],["MESO","Mesothelioma",78,0,0,0,1,0,79],["OV","Ovarian Serous Cystadenocarcinoma",348,30,1,7,5,0,391],["PAAD","Pancreatic Adenocarcinoma",158,9,0,11,0,1,179],["PCPG","Pheochromocytoma and Paraganglioma",146,20,0,3,4,0,173],["PRAD","Prostate Adenocarcinoma",411,59,0,9,2,1,482],["READ","Rectum Adenocarcinoma",135,6,0,1,0,0,142],["SARC","Sarcoma",217,18,0,6,0,2,243],["SKCM","Skin Cutaneous Melanoma",448,1,2,12,0,0,463],["STAD","Stomach Adenocarcinoma",294,15,0,90,0,0,399],["TGCT","Testicular Germ Cell Tumors",107,4,0,3,0,0,114],["THCA","Thyroid Carcinoma",359,33,11,52,11,3,469],["THYM","Thymoma",96,8,0,12,0,0,116],["UCEC","Uterine Corpus Endometrial Carcinoma",382,112,7,30,1,1,533],["UCS","Uterine Carcinosarcoma",43,9,0,3,0,0,55],["UVM","Uveal Melanoma",80,0,0,0,0,0,80]]
+
+const categories=['European','African','Native/Latin American','East Asian','South Asian','Admix']
+const schema=['code','cohort',...categories,'total']
+const paper='https://pmc.ncbi.nlm.nih.gov/articles/PMC7260738/#Tab1'
+let db=published,output=[],rankingRows=[]
+const fmt=n=>n.toLocaleString('en-US'),pct=(r,j)=>100*r[j+2]/r[8],pr=n=>n>0&&n<0.01?'<0.01%':n.toFixed(2)+'%'
+function setupData(rows){
+ db=rows
+ let options=db.map((r,i)=>'<option value="'+i+'">'+r[0]+' · '+r[1]+'</option>').join('')
+ $('first').innerHTML=$('second').innerHTML=options
+ $('first').value=db===published?15:0;$('second').value=db===published?16:1
+ $('group').innerHTML=categories.map(g=>'<option>'+g+'</option>').join('')
+ $('group').selectedIndex=3
+ $('dataset').textContent=(db===published?'TCGA PanCanAtlas · Oak et al. 2020':'Imported aggregate data')+'  /  '+db.length+' cohorts  /  '+fmt(db.reduce((n,r)=>n+r[8],0))+' cases'
+ $('source').innerHTML=db===published?'Source · <a target="_blank" rel="noopener" href="'+paper+'">Oak et al., Genome Medicine (2020), Table 1 ↗</a><p>Published counts from The Cancer Genome Atlas cases that passed the study’s quality checks. Category names follow the paper. Admix is the study’s mixed ancestry category. Percentages and comparisons are calculated here.</p>':'Local CSV · Counts and labels supplied by the user. Only file structure and arithmetic have been checked.'
+ analyse()
+}
+function analyse(){
+ let a=db[+$('first').value],b=db[+$('second').value],j=$('group').selectedIndex
+ let x=pct(a,j),y=pct(b,j),d=x-y,name=categories[j]
+ $('na').textContent=fmt(a[8]);$('nb').textContent=fmt(b[8])
+ $('plot').innerHTML=categories.map((g,i)=>'<div class="bars '+(i===j?'flag':'')+'"><div>'+g+'<br><small>'+a[i+2]+' / '+b[i+2]+'</small></div><div>'+[a,b].map(r=>'<div class=rail><div style="width:'+pct(r,i)+'%"></div></div>').join('')+'</div><strong><span class=teal>'+pr(pct(a,i))+'</span><br><span class=purple>'+pr(pct(b,i))+'</span></strong></div>').join('')
+ $('insight').innerHTML='<div class="num teal">'+(d>0?'+':'')+d.toFixed(2)+' pp</div><p>'+name+' cases account for <b>'+pr(x)+'</b> of '+a[0]+' and <b>'+pr(y)+'</b> of '+b[0]+'. The difference is in percentage points (pp).</p><br><div class=box>'+(a===b?'Both selections are identical. Choose a different reference for comparison.':(Math.min(a[2+j],b[2+j])<10?'Small counts · At least one group has fewer than 10 cases. A few cases could change the comparison. Zero means none recorded in this sample.':'This gap describes participation in these samples. It cannot establish why the difference exists or measure cancer risk.'))+'</div>'
+ $('math').textContent='A = '+a[2+j]+' ÷ '+a[8]+' × 100 = '+pr(x)+'. B = '+b[2+j]+' ÷ '+b[8]+' × 100 = '+pr(y)+'. Subtract B from A before rounding.'
+ $('ranktitle').textContent=name+' share across '+db.length+' cohorts'
+ let sorted=db.map((r,i)=>[r,i]).sort(([r],[s])=>pct(s,j)-pct(r,j))
+ $('ranking').innerHTML=sorted.map(([r,i])=>'<tr><td><button data-i="'+i+'">'+r[0]+'</button> '+r[1]+'</td><td>'+r[2+j]+'</td><td>'+r[8]+'</td><td>'+pr(pct(r,j))+'</td></tr>').join('')
+ let src=db===published?'Oak et al. 2020 Table 1 '+paper:'User aggregate CSV'
+ output=[['source','group','A_code','A_name','A_count','A_total','A_percent','B_code','B_name','B_count','B_total','B_percent','A_minus_B_pp'],...categories.map((g,i)=>[src,g,...a.slice(0,2),a[i+2],a[8],pct(a,i).toFixed(6),...b.slice(0,2),b[i+2],b[8],pct(b,i).toFixed(6),(pct(a,i)-pct(b,i)).toFixed(6)])]
+ rankingRows=[['source','group','code','cohort','count','total','percent'],...sorted.map(([r])=>[src,name,r[0],r[1],r[2+j],r[8],pct(r,j).toFixed(6)])]
+}
+function saveCSV(rows,name){
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.download='OncoVerse-'+name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('ranking').onclick=e=>{if(e.target.dataset.i){$('first').value=e.target.dataset.i;analyse();$('first').focus();$('first').scrollIntoView({block:'center'})}}
+$('swap').onclick=()=>{let a=$('first'),b=$('second');[a.value,b.value]=[b.value,a.value];analyse()}
+for(let id of ['first','second','group'])$(id).onchange=analyse
+$('download').onclick=()=>saveCSV(output,'comparison')
+$('rankcsv').onclick=()=>saveCSV(rankingRows,'ranking')
+$('print').onclick=()=>window.print()
+$('template').onclick=()=>saveCSV([schema,...published],'input')
+$('restore').onclick=()=>{setupData(published);$('status').textContent='Published counts restored.'}
+$('file').onchange=async e=>{
+let f=e.target.files[0];if(!f)return;e.target.value=''
+try{
+ if(f.size>200000)throw Error('Use a CSV below 200 KB.')
+ let [head,...lines]=(await f.text()).trim().split(/\r?\n/)
+ if(head!==schema.join(','))throw Error('Column headers must match the downloaded CSV.')
+ if(lines.length<2||lines.length>500)throw Error('Provide 2 to 500 cohorts.')
+ let seen=new Set(),rows=lines.map((l,i)=>{
+ let [code,title,...v]=l.split(',').map(x=>x.trim())
+ if(!/^[A-Za-z][A-Za-z0-9_-]{0,14}$/.test(code)||seen.has(code.toUpperCase())||!title||!/^[A-Za-z][A-Za-z0-9 ()_./-]{0,109}$/.test(title))throw Error('Check the code and name on line '+(i+2)+'. Codes must be unique and begin with a letter.')
+ seen.add(code.toUpperCase())
+ if(v.length!==7||v.some(n=>!/^\d{1,9}$/.test(n))||+v[6]===0||v.slice(0,6).reduce((s,n)=>s+Number(n),0)!==Number(v[6]))throw Error('Check whole counts and the positive total on line '+(i+2)+'.')
+ return [code,title,...v.map(Number)]})
+ setupData(rows);$('status').textContent=rows.length+' cohorts loaded. See the comparison above.';$('first').scrollIntoView({block:'center'})
+}catch(err){$('status').textContent=err.message+' Current dataset unchanged.'}}
+setupData(published)
+$('linked').onclick=()=>{if(db!==published){$('status').textContent='Restore TCGA to compare this organ.';$('importer').open=true;page(4);$('restore').focus();return}
+$('first').value=[8,16,15,26,11,5][organ];$('second').value=[14,17,16,17,12,23][organ];analyse();page(4)}
+const tabs=all('#tabs button'),modules=[5,6,7,8,4,9],notes=[]
+let timer
+function flash(t){$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2400)}
+function active(i){tabs.forEach((b,k)=>b.setAttribute('aria-pressed',modules[k]===i));if(i===7)requestAnimationFrame(paint);if(i===9)notebook()}
+tabs.forEach((b,k)=>b.onclick=()=>page(modules[k]))
+$('showlearn').onclick=()=>{$('showlearn').setAttribute('aria-expanded',document.querySelector('header').classList.toggle('show'))}
+function txt(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function tabulate(rows,n=100){return '<div class=scroll><table>'+rows.slice(0,n+1).map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+txt(c)+'</td>':'<th>'+txt(c)+'</th>').join('')+'</tr>').join('')+'</table></div>'+(rows.length>n+1?'<small>First '+n+' results shown. CSV includes all rows.</small>':'')}
+function record(title,summary,rows){
+ if(notes.length>=30)return flash('Download the notebook and remove a result first.')
+ notes.push({title,summary,rows,time:new Date().toISOString()});flash('Saved to Workspace · '+notes.length);$('ncount').textContent=notes.length}
+function buttons(el,title,summary,rows){
+ el.innerHTML='<button class=primary>Save to workspace</button><button>CSV ↓</button>'
+ el.firstChild.onclick=()=>record(title,summary,rows);el.lastChild.onclick=()=>saveCSV(rows,title.replaceAll(' ','-'))}
+function notebook(){
+ $('ncount').textContent=notes.length
+ $('runs').innerHTML=notes.length?notes.map((r,i)=>'<article><div class=tag>'+r.time+'</div><h2>'+txt(r.title)+'</h2><p>'+txt(r.summary)+'</p>'+tabulate(r.rows,12)+'<div class=actions><button>Full CSV ↓</button><button>Remove</button></div></article>').join(''):'<article><h2>No saved results yet</h2><p>Run a comparison and choose Save to workspace.</p><button onclick="page(5)">Open Genome Lab →</button></article>'
+ all('#runs article').forEach((a,i)=>{if(notes[i]){let b=a.querySelectorAll('button');b[0].onclick=()=>saveCSV(notes[i].rows,'analysis-'+(i+1));b[1].onclick=()=>{notes.splice(i,1);notebook()}}})
+ for(let id of ['report','printall','clearall'])$(id).disabled=!notes.length
+}
+$('report').onclick=()=>{
+ let html='<!doctype html><meta charset=utf-8><title>OncoVerse report</title><style>body{max-width:1040px;margin:5% auto;font:16px/1.6 system-ui;color:#20203d}h2{color:#6349a8}td,th{padding:6px;border-bottom:1px solid #ddd;text-align:left}table{font-size:13px;width:100%}.scroll{overflow:auto}article{margin:32px 0}tr{break-inside:avoid}@media print{.scroll{overflow:visible}table{font-size:9px}td,th{padding:2px}}</style><h1>OncoVerse research report</h1>Exploratory analyses · No clinical interpretation. Times in UTC. Full tables are available in separate CSV exports.'+notes.map(r=>'<article><small>'+r.time+'</small><h2>'+txt(r.title)+'</h2><p>'+txt(r.summary)+'</p>'+tabulate(r.rows,100)+'</article>').join('')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='OncoVerse-report.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('clearall').onclick=()=>{if(confirm('Remove all saved results from this tab?')){notes.length=0;notebook()}}
+$('printall').onclick=()=>print()
+$('saveethics').onclick=()=>record('Genomic ethics',$('dataset').textContent+' · '+$('insight').innerText+' Descriptive comparison only. '+output[1][0],output.map((r,i)=>i? [r[1],r[2],r[4],r[5],r[6],r[7],r[9],r[10],r[11],r[12]]:['Group','A','Count A','Total A','A %','B','Count B','Total B','B %','Gap pp']))
+function assert(ok,msg){if(!ok)throw Error(msg)}
+function fileTo(id,target,err){
+ $(id).onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value=''
+ try{assert(f.size<=1000000,'Use a file smaller than 1 MB.');$(target).value=await f.text();$(target).dispatchEvent(new Event('input'))}catch(ex){$(err).textContent=ex.message}}}
+function sequence(id){let v=$(id).value.trim().replace(/^>[^\r\n]*/,'').replace(/\s/g,'').toUpperCase()
+ assert(v.length&&v.length<=50000&&/^[ACGTN]+$/.test(v),'Provide one sequence per field using only A, C, G, T and N (1–50,000 bases).');return v}
+const demo1='ATGACCTTAGGCTTCAGTCACGAATGCAAGTTACCGTAGGCTTAA',demo2='ATGATCTTAGGCTTCAGTAACGAATGCAAGTTACGGTAGGCTTAA'
+function dna(){
+ let el=$('dnaout');$('dnaerror').textContent=''
+ try{
+ let a=sequence('refseq'),b=sequence('altseq');assert(a.length===b.length,'Lengths differ. Use aligned equal-length sequences.')
+ let rows=[['Position','Reference','Comparison','Class']],skip=0
+ for(let i=0;i<a.length;i++){let pair=a[i]+b[i];if(pair.includes('N'))skip++;else if(a[i]!==b[i])rows.push([i+1,a[i],b[i],['AG','GA','CT','TC'].includes(pair)?'Transition':'Transversion'])}
+ let n=a.length-skip;assert(n,'No comparable positions. Remove unknown bases.')
+ let summary=(a===demo1&&b===demo2?'Synthetic practice pair':'User inputs')+' · '+a.length+' bases. '+(rows.length-1)+' substitutions across '+n+' comparable positions. '+skip+' positions containing N excluded. '+(100*(1-(rows.length-1)/n)).toFixed(2)+'% identity.'
+ let show=s=>s.slice(0,120).split('').map((v,i)=>a[i]!==b[i]&&![a[i],b[i]].includes('N')?'<mark>'+v+'</mark>':v).join('')
+ el.innerHTML='<div class=tag>Base-by-base comparison</div><h2>'+(rows.length-1)+' substitutions</h2><p>'+summary+'</p><div class=box><small>Reference · first '+Math.min(120,a.length)+' bases</small><div class=dna>'+show(a)+'</div><small>Comparison</small><div class=dna>'+show(b)+'</div></div>'+tabulate(rows)+'<small>Positions start at 1 in the input. This tool does not identify clinical variants or predict cancer risk.</small><div class=actions></div>'
+ buttons(el.lastChild,'Genome Lab',summary,rows)
+ }catch(e){el.textContent='Waiting for valid sequences.';$('dnaerror').textContent=e.message}}
+$('compare').onclick=dna
+$('exdna').onclick=()=>{$('refseq').value=demo1;$('altseq').value=demo2;dna()}
+for(let [id,t] of [['fa1','refseq'],['fa2','altseq']]){fileTo(id,t,'dnaerror');$(t).oninput=()=>{$('dnaout').textContent='Run Compare sequences to update results.';$('dnaerror').textContent=''}}
+const example='gene,A_1,A_2,A_3,B_1,B_2,B_3\nTP53,20,24,22,10,9,12\nEGFR,6,5,7,38,32,35\nBRCA1,24,28,26,20,22,21\nMYC,8,9,10,25,28,26\nPTEN,30,34,31,7,6,8\nGAPDH,42,40,41,41,40,42'
+function expression(){
+ let el=$('rnaout');$('rnaerror').textContent=''
+ try{let raw=$('matrix').value.trim(),[head,...lines]=raw.split(/\r?\n/).map(l=>l.split(',').map(c=>c.trim()))
+ let [label,...cols]=head
+ assert(label.toLowerCase()==='gene'&&cols.every(c=>/^[AB]_[a-zA-Z0-9_]+$/.test(c))&&new Set(cols).size===cols.length&&cols.length<=20&&lines.length&&lines.length<=500,'Check gene header, unique A_ and B_ columns and 1–500 rows.')
+ let groups=['A','B'].map(k=>cols.map((v,i)=>v[0]===k?i:-1).filter(i=>i>=0));assert(groups.every(g=>g.length>=2),'Provide at least two measurements per group.')
+ let seen=new Set(),results=lines.map(([g,...v],k)=>{
+ assert(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,35}$/.test(g)&&!seen.has(g.toUpperCase())&&v.length===cols.length&&v.every(x=>/^\d+(\.\d+)?$/.test(x)&&+x<=1e12),'Invalid or duplicate gene, missing value or invalid number on row '+(k+2)+'.')
+ seen.add(g.toUpperCase());let [a,b]=groups.map(ids=>ids.reduce((s,i)=>s+Number(v[i]),0)/ids.length)
+ return [g,a,b,Math.log2((b+1)/(a+1)),...v.map(Number)]}).sort((x,y)=>Math.abs(y[3])-Math.abs(x[3]))
+ let summary=(raw===example?'Synthetic practice data':'User matrix')+' · '+results.length+' genes. '+groups[0].length+' A and '+groups[1].length+' B measurements. Ranked by absolute log2((mean B + 1)/(mean A + 1)). Largest absolute change: '+results[0][0]+' ('+results[0][3].toFixed(3)+'). Descriptive only, no significance testing.'
+ el.innerHTML='<div class=tag>Row-scaled heatmap</div><h2>Expression by gene</h2><p>'+txt(summary)+'</p><div class=scroll><table><tr><th>Gene</th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'<th>log₂ FC</th></tr>'+results.map(([g,a,b,fc,...v])=>{let lo=Math.min(...v),hi=Math.max(...v);return '<tr><td>'+g+'</td>'+v.map(n=>'<td style="color:white;background:hsl('+(hi===lo?225:265-95*(n-lo)/(hi-lo))+' 48% 30%)">'+n+'</td>').join('')+'<td>'+fc.toFixed(2)+'</td></tr>'}).join('')+'</table></div><small>Violet = lowest in row, teal = highest. Blue = constant. Positive log₂ fold change means higher average expression in B.</small><div class=actions></div>'
+ buttons(el.lastChild,'Gene expression',summary,[['Gene','Mean A','Mean B','log2FC',...cols],...results])
+ }catch(e){el.textContent='Waiting for a valid matrix.';$('rnaerror').textContent=e.message}}
+$('matrix').oninput=()=>{$('rnaout').textContent='Run Generate heatmap to update results.';$('rnaerror').textContent=''}
+fileTo('csvin','matrix','rnaerror');$('runrna').onclick=expression;$('exrna').onclick=()=>{$('matrix').value=example;expression()}
+const builtin=[["SER",94,75.562,21.797,80.653],["SER",95,74.668,19.703,77.67],["SER",96,77.257,20.526,75.012],["VAL",97,76.057,22.298,71.922],["PRO",98,77.726,23.38,68.682],["SER",99,80.14,26.245,68.969],["GLN",100,79.041,29.531,67.357],["LYS",101,81.773,32.038,68.154],["THR",102,83.414,34.042,65.476],["TYR",103,86.859,33.09,64.436],["GLN",104,88.493,34.714,61.463],["GLY",105,91.411,32.331,61.498],["SER",106,94.751,32.636,59.796],["TYR",107,93.059,33.249,56.43],["GLY",108,90.942,36.217,57.584],["PHE",109,87.63,34.464,57.003],["ARG",110,84.684,36.829,56.861],["LEU",111,81.215,36.257,55.433],["GLY",112,79.584,38.666,53.01],["PHE",113,76.157,39.178,51.58],["LEU",114,74.371,40.822,48.673],["HIS",115,72.853,44.207,49.38],["SER",116,69.425,43.529,47.988],["GLY",117,67.253,46.129,49.655],["THR",118,63.717,45.505,50.927],["ALA",119,61.55,46.119,47.886],["LYS",120,58.55,43.766,47.687],["SER",121,60.154,41.607,45.083],["VAL",122,63.11,40.477,47.238],["THR",123,63.663,36.736,47.553],["CYS",124,66.556,37.006,49.98],["THR",125,67.711,40.093,51.898],["TYR",126,70.184,40.571,54.693],["SER",127,70.024,43.068,57.514],["PRO",128,73.513,44.227,58.644],["ALA",129,72.096,45.754,61.848],["LEU",130,70.369,42.55,62.838],["ASN",131,73.073,40.25,61.374],["LYS",132,70.002,38.561,59.963],["MET",133,69.169,37.084,56.599],["PHE",134,65.602,37.054,55.414],["CYS",135,64.707,34.644,52.687],["GLN",136,61.862,32.96,50.949],["LEU",137,61.253,29.295,51.191],["ALA",138,63.278,27.292,48.715],["LYS",139,64.807,30.293,46.931],["THR",140,68.429,31.196,46.247],["CYS",141,70.351,32.718,49.143],["PRO",142,73.793,33.66,48.153],["VAL",143,76.492,33.719,50.833],["GLN",144,79.901,35.209,50.25],["LEU",145,83.136,33.927,51.594],["TRP",146,85.816,36.553,52.162],["VAL",147,89.343,35.418,52.813],["ASP",148,92.546,37.448,53.073],["SER",149,94.75,34.636,51.931],["THR",150,93.637,31.491,50.123],["PRO",151,93.001,28.458,52.269],["PRO",152,94.912,25.244,51.629],["PRO",153,93.698,22.673,49.213],["GLY",154,90.985,20.317,50.359],["THR",155,89.399,23.137,52.296],["ARG",156,85.69,22.647,52.859],["VAL",157,82.86,25.02,53.815],["ARG",158,80.199,23.794,56.095],["ALA",159,76.913,25.178,57.173],["MET",160,74.815,24.276,60.18],["ALA",161,71.668,25.739,61.716],["ILE",162,71.244,25.849,65.501],["TYR",163,68.53,27.493,67.59],["LYS",164,69.563,30.957,68.717],["GLN",165,68.035,30.827,72.234],["SER",166,69.826,28.954,74.978],["GLN",167,66.662,27.243,75.994],["HIS",168,66.409,25.471,72.637],["MET",169,70.046,25.003,71.744],["THR",170,69.929,21.297,72.447],["GLU",171,67.26,20.944,69.847],["VAL",172,68.397,19.893,66.416],["VAL",173,67.07,22.152,63.753],["ARG",174,65.19,20.091,61.22],["ARG",175,62.271,20.394,58.89],["CYS",176,58.792,20.059,60.257],["PRO",177,56.958,16.877,59.358],["HIS",178,54.903,18.428,56.596],["HIS",179,58.153,19.502,54.93],["GLU",180,60.408,16.394,55.313],["ARG",181,57.444,14.595,53.73],["CYS",182,57.413,16.945,50.747],["SER",183,58.543,15.782,47.432],["ASP",184,61.037,18.578,46.997],["SER",185,64.104,16.552,46.709],["ASP",186,66.835,17.917,44.554],["GLY",187,68.095,14.377,44.582],["LEU",188,71.025,15.176,46.81],["ALA",189,69.745,16.475,50.087],["PRO",190,68.269,14.393,52.842],["PRO",191,64.646,15.106,53.255],["GLN",192,64.993,16.311,56.886],["HIS",193,67.657,18.938,56.33],["LEU",194,66.555,22.543,56.464],["ILE",195,69.647,23.805,54.565],["ARG",196,70.635,22.853,51.066],["VAL",197,73.361,23.959,48.748],["GLU",198,72.336,24.957,45.296],["GLY",199,74.119,24.177,41.985],["ASN",200,77.119,22.307,43.432],["LEU",201,77.414,18.579,42.538],["ARG",202,80.263,18.218,45.002],["VAL",203,77.808,19.041,47.802],["GLU",204,77.889,16.707,50.86],["TYR",205,75.421,16.092,53.661],["LEU",206,76.121,14.805,57.151],["ASP",207,73.93,13.35,59.804],["ASP",208,76.316,13.525,62.706],["ARG",209,76.539,10.023,64.146],["ASN",210,77.239,11.36,67.582],["THR",211,75.212,14.598,67.889],["PHE",212,72.349,13.767,65.533],["ARG",213,73.093,17.271,64.139],["HIS",214,72.636,18.093,60.381],["SER",215,75.009,19.981,58.069],["VAL",216,75.988,20.58,54.389],["VAL",217,79.548,20.838,53.028],["VAL",218,81.028,21.842,49.748],["PRO",219,84.623,22.036,48.731],["TYR",220,85.97,25.58,49.172],["GLU",221,86.583,27.334,45.826],["PRO",222,88.67,30.374,45.151],["PRO",223,86.971,33.437,43.908],["GLU",224,85.992,33.284,40.263],["VAL",225,88.805,35.335,38.539],["GLY",226,87.882,38.976,38.392],["SER",227,86.124,38.164,41.663],["ASP",228,86.527,39.448,45.191],["CYS",229,84.93,36.563,47.013],["THR",230,83.399,33.049,46.707],["THR",231,79.701,32.625,46.463],["ILE",232,77.634,29.732,47.787],["HIS",233,73.937,29.367,47.043],["TYR",234,72.03,28.03,50],["ASN",235,68.354,27.244,50.22],["TYR",236,66.278,26.998,53.399],["MET",237,63.559,24.365,53.086],["CYS",238,61.148,25.061,55.897],["ASN",239,59.611,28.232,57.255],["SER",240,60.235,29.877,60.6],["SER",241,56.578,29.723,61.216],["CYS",242,56.283,26.029,60.546],["MET",243,54.61,24.824,63.662],["GLY",244,56.165,21.549,64.318],["GLY",245,59.499,22.827,63.136],["MET",246,61.281,26.015,64.051],["ASN",247,57.909,27.329,65.21],["ARG",248,58.813,31.054,65.209],["ARG",249,62.092,30.49,66.987],["PRO",250,65.257,32.292,65.843],["ILE",251,67.854,30.247,64.051],["LEU",252,71.495,30.921,63.405],["THR",253,73.438,29.678,60.486],["ILE",254,76.963,28.727,61.427],["ILE",255,79.503,28.826,58.534],["THR",256,82.66,26.907,59.247],["LEU",257,85.854,26.803,57.221],["GLU",258,87.593,23.386,57.771],["ASP",259,90.672,21.673,56.339],["SER",260,90.306,18.394,54.49],["SER",261,90.652,16.611,57.863],["GLY",262,87.819,18.496,59.445],["ASN",263,89.903,20.823,61.583],["LEU",264,88.579,24.331,62.222],["LEU",265,90.086,27.101,60.124],["GLY",266,87.406,29.704,60.697],["ARG",267,83.809,30.271,61.711],["ASN",268,81.166,32.919,61.263],["SER",269,77.425,33.148,61.674],["PHE",270,74.208,34.955,60.863],["GLU",271,70.606,34.72,61.999],["VAL",272,67.989,33.629,59.495],["ARG",273,64.31,33.969,59.02],["VAL",274,62.577,31.918,56.335],["CYS",275,59.372,33.732,55.469],["ALA",276,57.099,34.681,52.615],["CYS",277,57.906,38.367,52.533],["PRO",278,61.604,39.079,53.167],["GLY",279,61.521,42.784,52.277],["ARG",280,58.455,43.459,54.521],["ASP",281,59.77,41.464,57.477],["ARG",282,63.239,42.977,57.251],["ARG",283,61.942,46.595,57.067],["THR",284,59.725,45.98,60.078],["GLU",285,62.299,44.285,62.325],["GLU",286,64.62,47.212,61.574],["GLU",287,61.762,49.493,62.112],["ASN",288,61.886,48.282,65.713],["LEU",289,65.646,49.146,65.447]]
+
+let atoms=[],rot=0,tilt=0,start=null
+function protein(list,label){
+ atoms=list;$('proteinname').textContent=label
+ $('proteininfo').innerHTML=(list===builtin?'<a href="https://www.rcsb.org/structure/1TUP" target=_blank rel=noopener>PDB 1TUP · human p53 ↗</a> · residues 94–289. ':'Local PDB. ')+list.length+' alpha carbons.'
+ $('atom1').innerHTML=$('atom2').innerHTML=list.map(([aa,n])=>'<option>'+aa+' '+n+'</option>').join('')
+ $('atom1').selectedIndex=list===builtin?154:0;$('atom2').selectedIndex=list===builtin?179:list.length-1;rot=tilt=0;measure()}
+function measure(){
+ let a=atoms[$('atom1').selectedIndex],b=atoms[$('atom2').selectedIndex],d=Math.hypot(...a.slice(2).map((v,i)=>v-b[i+2]))
+ let s=$('proteinname').textContent+' · '+$('atom1').value+' to '+$('atom2').value+' · '+d.toFixed(2)+' Å between alpha carbons.'
+ $('distance').textContent=s
+ buttons($('proteinbtn'),'Protein distance',s+(atoms===builtin?' Source https://www.rcsb.org/structure/1TUP':''),[['Residue','Position','X_A','Y_A','Z_A','Distance_A'],[...a,d],[...b,d]])
+ paint()}
+function paint(){
+ if(!atoms.length||!$('mol').clientWidth)return
+ let [g,w,h]=setup($('mol')),mean=[2,3,4].map(i=>atoms.reduce((s,a)=>s+a[i],0)/atoms.length)
+ let points=atoms.map(([aa,n,...v])=>{let [x,y,z]=v.map((q,i)=>q-mean[i]),u=x*Math.cos(rot)+z*Math.sin(rot),v2=z*Math.cos(rot)-x*Math.sin(rot)
+ return [u,y*Math.cos(tilt)-v2*Math.sin(tilt),y*Math.sin(tilt)+v2*Math.cos(tilt)]})
+ let k=Math.min(w-55,h-45)/(2*Math.max(1,...points.map(p=>Math.hypot(...p))))
+ let p=points.map(([x,y,z])=>[w/2+k*x,h/2-k*y,z])
+ function line(a,b,color,width){g.beginPath();g.moveTo(...a);g.lineTo(...b);g.strokeStyle=color;g.lineWidth=width;g.stroke()}
+ g.lineCap='round'
+ p.map((a,i)=>i).slice(1).sort((i,j)=>p[i][2]-p[j][2]).forEach(i=>{if(Math.hypot(...atoms[i].slice(2).map((x,j)=>x-atoms[i-1][j+2]))>4.6)return
+ line(p[i-1],p[i],'#0c1433',6);line(p[i-1],p[i],'hsl('+(268-100*i/p.length)+' 80% '+(65+p[i][2]*k*.13)+'%)',4)})
+ let pair=['atom1','atom2'].map(id=>p[$(id).selectedIndex])
+ g.setLineDash([4,4]);line(...pair,'#fff',1.5);g.setLineDash([])
+ pair.forEach(([x,y],i)=>{g.beginPath();g.arc(x,y,6,0,7);g.fillStyle=i?'#ffad62':'#fff79b';g.fill();g.font='bold 16px sans-serif';g.fillText(i?'B':'A',x+7,y-7)})
+}
+$('pdb').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value=''
+ try{assert(f.size<15000000,'Maximum 15 MB.');let chain,pts=[],seen=new Set()
+ for(let l of (await f.text()).split(/\r?\n/)){
+ if(l.startsWith('ENDMDL'))break
+ if(!l.startsWith('ATOM  ')||l.slice(12,16).trim()!=='CA'||!' A'.includes(l[16]))continue
+ chain??=l[21];if(l[21]!==chain)continue
+ let name=l.slice(17,20).trim(),num=l.slice(22,27).trim(),xyz=[30,38,46].map(i=>l.slice(i,i+8).trim())
+ assert(/^[A-Z0-9]{3}$/.test(name)&&/^-?\d+[A-Z]?$/.test(num)&&xyz.every(x=>/^-?\d+(\.\d+)?$/.test(x)),'Invalid PDB coordinates.')
+ if(!seen.has(num))pts.push([name,num,...xyz.map(Number)]);seen.add(num)}
+ assert(pts.length>=2&&pts.length<=3000,'Provide 2–3,000 alpha carbons in standard PDB format.');protein(pts,'Local chain '+chain);$('perror').textContent=''
+ }catch(ex){$('perror').textContent=ex.message+' Previous structure retained.'}}
+$('p53').onclick=()=>{$('perror').textContent='';protein(builtin,'p53 · chain A')}
+$('atom1').onchange=$('atom2').onchange=measure
+$('mol').onpointerdown=e=>{start=[e.clientX,e.clientY,rot,tilt];$('mol').setPointerCapture(e.pointerId)}
+$('mol').onpointermove=e=>{if(start){rot=start[2]+(e.clientX-start[0])/90;tilt=start[3]+(e.clientY-start[1])/90;paint()}}
+$('mol').onpointerup=$('mol').onpointercancel=()=>start=null
+$('turnL').onclick=()=>{rot-=.4;paint()};$('turnR').onclick=()=>{rot+=.4;paint()};$('turnU').onclick=()=>{tilt+=.4;paint()};$('homeview').onclick=()=>{rot=tilt=0;paint()}
+addEventListener('resize',paint)
+const datasets=[
+[['Breast',237231],['Lip and oral cavity',205878],['Lung',112659],['Colorectum',83577],['Cervix uteri',79360],['Stomach',68548],['Oesophagus',57686],['Leukaemia',49542],['Ovary',45566],['Liver',42037]],
+[['Localised',100],['Regional',87.5],['Distant',33.8],['Unstaged',70.6]]]
+function stats(){
+ let i=$('statmode').selectedIndex,rows=datasets[i],a=rows[$('stat1').selectedIndex],b=rows[$('stat2').selectedIndex],pretty=n=>i?n.toFixed(1)+'%':fmt(n),max=i?100:237231
+ let url=i?'https://seer.cancer.gov/statfacts/html/breast.html':'https://gco.iarc.who.int/media/globocan/factsheets/populations/356-india-fact-sheet.pdf'
+ let summary=a[0]+' ('+pretty(a[1])+') minus '+b[0]+' ('+pretty(b[1])+') = '+(i?(a[1]-b[1]).toFixed(1)+' percentage points':fmt(a[1]-b[1])+' estimated new cases')+'.'
+ $('contrast').textContent=summary
+ $('context').innerHTML=(i?'US SEER 21 excluding Illinois, females, all races. Five-year relative survival compares observed survival with expected survival in a comparable general population. These are group estimates, not individual prognoses.':'IARC GLOBOCAN 2024 estimates for India, all ages and both sexes. The bars show case counts, not age-adjusted incidence rates.')+' <a target=_blank rel=noopener href="'+url+'">View source ↗</a>'
+ $('charttitle').textContent=i?'Five-year relative survival by stage':'India · Ten leading cancer sites'
+ $('statbars').innerHTML=rows.map(r=>'<div class=line><span>'+r[0]+'</span><div class=rail><div style="width:'+r[1]*100/max+'%;background:'+(r===a?'var(--mint)':r===b?'var(--accent)':'#8187ad')+'"></div></div><strong>'+pretty(r[1])+'</strong></div>').join('')
+ $('caption').textContent=i?'2016–2022 · Scale 0–100%':'2024 · Scale 0–237,231 cases'
+ buttons($('statbtn'),'Cancer analytics',$('statmode').value+' · '+summary+' '+url,[['Dataset','Entry',i?'Relative survival percent':'Estimated new cases','Source'],...rows.map(r=>[$('statmode').value,...r,url])])}
+$('statmode').onchange=()=>{$('stat1').innerHTML=$('stat2').innerHTML=datasets[$('statmode').selectedIndex].map(r=>'<option>'+r[0]+'</option>').join('');$('stat2').selectedIndex=2;stats()}
+$('stat1').onchange=$('stat2').onchange=stats
+$('statmode').onchange();$('p53').click();$('exdna').click();$('exrna').click();
+const titles=[
+['Anatomy Atlas','Explore','Rotate the human body and follow six organ-specific lessons from early cell changes to treatment.',193],
+['Cell Lab','Explore','Change the number of growth rounds and compare two simulated cell populations.',162],
+['Quiz Arena','Play','Test your knowledge of cancer biology in three questions. Choose an organ in Anatomy Atlas to change the topic.',38],
+['Ribbon Atlas','Explore','Choose an awareness ribbon, uncover common myths and weigh decisions about research ethics.',325],
+['Genomic Ethics','Research','Compare ancestry representation across 33 published TCGA cancer cohorts or import aggregate counts.',266],
+['Genome Lab','Research','Compare two DNA sequences, locate substitutions and save your results to a research report.',216],
+['Gene Expression','Research','Turn a CSV into a heatmap and rank changes between two groups of measurements.',340],
+['Protein Explorer','Research','Rotate human p53 in 3D or load a PDB file and measure distances between residues.',182],
+['Cancer Analytics','Research','Explore Indian cancer incidence estimates and US breast cancer survival data in separate comparisons.',204],
+['Workspace','Research','Collect results across labs and export a report before leaving this tab.',234],
+['Base Rush','Play','Build the matching DNA strand across three rounds. Keep a streak going for bonus points.',279]]
+let order=[5,0,10,7,1,6,2,4,8,3,9],list=order,chosen=5,screen=-1,sfx=false,ctxAudio,best=0,category='All'
+function chime(hz=510){
+ if(!sfx||!window.AudioContext)return
+ ctxAudio??=new AudioContext();let o=ctxAudio.createOscillator(),v=ctxAudio.createGain(),t=ctxAudio.currentTime
+ o.connect(v);v.connect(ctxAudio.destination);o.frequency.value=hz;v.gain.setValueAtTime(.045,t);v.gain.exponentialRampToValueAtTime(.0001,t+.18);o.start();o.stop(t+.19)}
+function artwork(cv,id,large){
+ let w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return
+ cv.dataset.w=innerWidth;let d=Math.min(2,devicePixelRatio),u=titles[id][3],seed=id*19+87,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ cv.width=w*d;cv.height=h*d
+ let g=cv.getContext('2d');g.scale(d,d)
+ let mobile=large&&innerWidth<=600,x=large&&!mobile?w*.735:w*.5,y=mobile?h*.25:large?h*.49:h*.4,S=large?(mobile?w*.61:Math.min(h,w*.43)):h*.69
+ function color(k,l,a=1){return 'hsla('+k+',93%,'+l+'%,'+a+')'}
+ function halo(x,y,r,k,a){let m=g.createRadialGradient(x,y,0,x,y,r);m.addColorStop(0,color(k,55,a));m.addColorStop(1,color(k,33,0));g.fillStyle=m;g.fillRect(x-r,y-r,2*r,2*r)}
+ function line(a,b,c,t){g.beginPath();g.moveTo(...a);g.lineTo(...b);g.strokeStyle=c;g.lineWidth=t;g.stroke()}
+ function dot(a,b,r,c){g.fillStyle=c;g.beginPath();g.arc(a,b,r,0,7);g.fill()}
+ g.fillStyle='#080d21';g.fillRect(0,0,w,h)
+ halo(x-S*.31,y-S*.25,S*1.1,u,.77);halo(x+.43*S,y+.37*S,S,u+52,.76)
+ g.globalCompositeOperation='lighter'
+ for(let i=0;i<(large?800:120);i++){let a=rand()*w,b=rand()*h,r=rand()**5*2+.35;dot(a,b,r,color(u,83,rand()*.55));if(r>2)halo(a,b,10,u,.35)}
+ g.translate(x,y);g.scale(S/400,S/400)
+ for(let i=0;i<21;i++){g.beginPath();g.moveTo(-1000,320+i*3);g.bezierCurveTo(-140,100-i*11,50,450-i*16,800,-360+i*9);g.strokeStyle=color(u+20,64,.08);g.lineWidth=1;g.stroke()}
+ g.globalCompositeOperation='source-over'
+ function ball(a,b,r,k){let m=g.createRadialGradient(a-r*.33,b-r*.42,.1,a,b,r);m.addColorStop(0,'#ffffff');m.addColorStop(.26,color(k,79));m.addColorStop(.7,color(k,51));m.addColorStop(1,color(k+22,25));dot(a,b,r,m)}
+ if(id===5||id===10){
+ g.rotate(id===5?-.61:.59)
+ let beads=[]
+ for(let t=-540;t<540;t+=3){
+ let f=t/69+.5,base=36*Math.sin(t/154),amp=88+12*Math.cos(t/93)
+ let a=[t,base+amp*Math.sin(f)],b=[t,base-amp*Math.sin(f)]
+ if(t%18===0){let mid=[t,base];line(a,mid,'#8dedffbb',5);line(mid,b,'#ded2ffbb',5);for(let j=1;j<10;j++)dot(t,a[1]+(b[1]-a[1])*j/10,1.7,'white')}
+ for(let j=0;j<2;j++){let z=Math.cos(f+j*Math.PI),p=j?b:a,k=j?u+39:u-28
+ beads.push([z,p,k]);if(t%9===0)halo(...p,32,k,.4)}
+ }
+ beads.sort((a,b)=>a[0]-b[0]).forEach(([z,[a,b],k])=>{ball(a,b,9+z*4,k);for(let r=0;r<4;r++){let q=rand()*6.28;dot(a+Math.cos(q)*15,b+Math.sin(q)*15,rand()*2,color(k,89,.9))}})
+ }else if(id===1){
+ for(let [a,b,r] of [[-156,88,83],[142,-99,63],[-18,-13,115],[127,101,55]]){
+ halo(a,b,r*1.5,u,.66);dot(a,b,r,color(u,31,.69));ball(a-10,b-8,r*.46,u+60)
+ for(let i=0;i<560;i++){let t=rand()*6.28,R=r*(i<360?.94+rand()*.09:Math.sqrt(rand()));dot(a+R*Math.sin(t),b+R*Math.cos(t),rand()*4,color(u+rand()*35,78,rand()))}}
+ }else if(id===0){
+ g.scale(.76,.76);g.translate(0,-222)
+ for(let {id:n,grid} of mesh){g.strokeStyle=n===1?'#66fff5':n<0?'#bbeaff60':'#c0a3ff';g.lineWidth=n<0?1.1:2;g.beginPath();grid.forEach((row,k)=>row.forEach(([a,b],j)=>{if(!j)g.moveTo(a,b);else g.lineTo(a,b);if(k&&j%3===0){g.lineTo(...grid[k-1][j]);g.moveTo(a,b)}}));g.stroke()}
+ }else if(id===7){
+ let a=builtin.map(([aa,n,x,y,z])=>[(x-60)*7,(y-31)*7,z]);let cx=a.reduce((s,r)=>s+r[0],0)/a.length,cy=a.reduce((s,r)=>s+r[1],0)/a.length;g.translate(-cx,-cy)
+ a.forEach((p,i)=>{if(i)line(a[i-1],p,color(u+i*.49,67),9);ball(p[0],p[1],8,u+i*.49)})
+ }else if(id===2||id===3){
+ g.font=id===2?'bold 310px system-ui':'310px system-ui';g.textAlign='center';g.shadowColor=color(u,70);g.shadowBlur=20;g.fillStyle='#fff7e3';if(id===2)g.fillText('?',0,104);else{g.lineWidth=47;g.strokeStyle='#ffa1d1';g.beginPath();g.moveTo(-94,125);g.bezierCurveTo(200,-176,-200,-176,94,125);g.stroke()}
+ }else if(id===6||id===9){
+ g.rotate(-.28)
+ for(let i=-4;i<5;i++)for(let j=-3;j<4;j++){g.fillStyle=color(u+rand()*110,48+rand()*35);g.fillRect(i*35-14,j*35-14,29,29)}
+ }else{
+ for(let i=0;i<10;i++){let H=id===4?90+Math.sin(i*.8)*60:50+rand()*200;let a=i*37-170;g.fillStyle=color(u+i*5,67);g.fillRect(a,118-H,22,H);g.fillStyle=color(u+77,80);g.fillRect(a,103-H,22,9)}
+ }
+}
+function feature(i){
+ chosen=i;let [name,type,description]=titles[i];$('genre').textContent='OncoVerse   /   '+type;$('gamename').textContent=name;$('blurb').textContent=description
+ $('launch').textContent=type==='Play'?'▶  Play now':i===9?'Open workspace':'Launch  →'
+ artwork($('backdrop'),i,true)
+ all('#rail button').forEach(b=>{let sel=Number(b.dataset.id)===i;b.setAttribute('aria-pressed',sel);if(sel)b.scrollIntoView({block:'nearest',inline:'nearest'})})
+}
+function shelf(k,preferred){
+ category=k;list=order.filter(i=>k==='All'||titles[i][1]===k)
+ all('#top button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k))
+ $('shelftitle').textContent=k==='All'?'All activities':k==='Play'?'Games and challenges':k==='Research'?'Research tools':'Interactive lessons'
+ $('rail').innerHTML=list.map(i=>'<button data-id="'+i+'"><canvas aria-hidden="true"></canvas><span><small>'+titles[i][1]+'</small>'+titles[i][0]+'</span></button>').join('')
+ all('#rail button').forEach((b,n)=>{artwork(b.firstChild,list[n],false);b.onclick=()=>{if(chosen===list[n])openActivity(chosen);else{feature(list[n]);chime()}};b.ondblclick=()=>{if(screen===-1)openActivity(list[n])}})
+ feature(list.includes(preferred)?preferred:list[0])
+}
+function view(i){
+ screen=i;$('arena').hidden=i!==10;$('hub').hidden=i!==-1;$('homebtn').hidden=i===-1
+ $('history').textContent='Best Base Rush score · '+best+'    /    Saved results · '+notes.length
+ if(i>=0){chosen=i;all('#top button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===titles[i][1]))}
+ 
+}
+function home(k=category){view(-1);all('section').forEach(s=>s.hidden=true);if(category===k&&list.includes(chosen)&&$('rail').children.length&&$('backdrop').dataset.w==innerWidth){feature(chosen);all('#top button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k))}else shelf(k,chosen);window.scrollTo(0,0);$('launch').focus({preventScroll:true})}
+function openActivity(i){chime(730);if(i===10){all('section').forEach(s=>s.hidden=true);view(10);begin();scrollTo(0,0)}else page(i)}
+function move(d){feature(list[(list.indexOf(chosen)+d+list.length)%list.length]);chime(390)}
+$('homebtn').onclick=()=>home();$('logoHome').onclick=()=>home('All')
+$('launch').onclick=()=>openActivity(chosen);$('shuffle').onclick=$('fwd').onclick=()=>move(1);$('rew').onclick=()=>move(-1)
+$('sound').onclick=()=>{sfx=!sfx;$('sound').setAttribute('aria-pressed',sfx);$('sound').innerHTML=(sfx?'♫':'♩')+' <span>Sound '+(sfx?'on':'off')+'</span>';chime()}
+all('#top button').forEach(b=>b.onclick=()=>home(b.textContent))
+$('desk').onclick=()=>openActivity(9)
+let seq='',pos=0,streak=0,points=0,level=0,ready=false
+const partners={A:'T',T:'A',C:'G',G:'C'}
+function begin(){points=streak=level=0;stage()}
+function stage(){
+ seq=Array.from({length:4+level},()=>Object.keys(partners)[Math.floor(Math.random()*4)]).join('');pos=0;ready=true;$('continue').hidden=true;$('keys').hidden=false;$('response').textContent='10 points per pair, plus a streak bonus of up to 5.';renderGame()}
+function renderGame(){
+ $('points').textContent=points+' pts  ·  '+streak+' streak';$('rounds').textContent='Round '+(level+1)+' / 3';$('meter').style.width=(pos/seq.length*100)+'%'
+ $('prompt').textContent=ready?'What pairs with '+seq[pos]+'?':level===2?'Complete · '+points+' points':'Strand complete!'
+ $('strand').innerHTML=[...seq].map((c,i)=>'<span class="'+(i===pos?'now':'')+'">'+c+'<b>'+(i<pos?partners[c]:i===pos?'?':'·')+'</b></span>').join('')
+}
+function pair(c){
+ if(!ready)return
+ let base=seq[pos]
+ if(partners[base]===c){let gain=10+Math.min(streak,5);points+=gain;pos++;streak++;chime(570+streak*35);$('response').textContent=base+' pairs with '+c+' · +'+gain+' points'}
+ else{streak=0;chime(146);$('response').textContent='Try again. '+base+' pairs with '+partners[base]+'. Your streak resets.'}
+ if(pos===seq.length){ready=false;$('keys').hidden=true;$('continue').hidden=false;$('continue').textContent=level===2?'Play again':'Next round →';$('continue').focus({preventScroll:true});if(level===2){best=Math.max(best,points);$('response').textContent='15 pairs completed. Best score this session: '+best+' / 210.'}}
+ renderGame()
+}
+Object.keys(partners).forEach((c,i)=>{let b=document.createElement('button');b.textContent=c;b.style.color=['#77efda','#ffc786','#cbafff','#8bcaff'][i];b.onclick=()=>pair(c);$('keys').append(b)})
+$('again').onclick=begin;$('continue').onclick=()=>{if(level===2)begin();else{level++;stage()}}
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return
+ if(e.key==='Escape'&&screen!==-1){home();return}
+ if(screen===10&&Object.hasOwn(partners,e.key.toUpperCase()))pair(e.key.toUpperCase())
+ if(screen!==-1)return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1);$('launch').focus({preventScroll:true})}
+ else if(e.key==='Enter'&&e.target===document.body)openActivity(chosen)
+})
+addEventListener('resize',()=>{if(screen===-1){artwork($('backdrop'),chosen,true);all('#rail canvas').forEach((c,j)=>artwork(c,list[j],false))}})
+home('All');$('launch').blur()
+
+ 
+;(()=>{
+let selectedRibbon=0
+const codes=['','BRCA','LUAD','COAD','PRAD','LAML','','CESC']
+
+const $=id=>document.querySelector('#awareness #'+id)
+const data=[
+['All cancers','#9765da','', 'Cancer is a group of diseases in which abnormal cells grow out of control. Some can spread to other parts of the body.','Age, tobacco, alcohol, ultraviolet light, some infections and inherited changes in DNA can increase risk.','A persistent lump, unusual bleeding, unexplained weight loss or a lasting cough can have many causes. Some cancers cause no early symptoms.','Avoid tobacco, protect skin from the sun and ask about HPV and hepatitis B vaccination. Screening depends on age, risk and local guidance.','TP53 KRAS PIK3CA PTEN'],
+['Breast','#ed649d','breast','Breast cancer often starts in the milk ducts or glands that make milk. It can affect people of any sex.','Increasing age, a family history, certain inherited gene changes and alcohol use can raise risk.','A new lump, skin dimpling, a nipple turning inward or unexpected nipple discharge deserve attention.','Mammograms can find changes before symptoms appear. Ask a healthcare professional when to start based on your risk and local guidance.','BRCA1 BRCA2 PALB2 ERBB2'],
+['Lung','#a9b5c7','lung','Lung cancer starts in lung tissue, often in cells lining the airways. People who have never smoked can develop it too.','Smoking, second-hand smoke, radon gas, asbestos and air pollution can increase risk.','A cough that persists or changes, breathlessness, chest pain or coughing up blood can occur. Seek urgent care for coughing up blood.','Avoid tobacco smoke. Low-dose CT screening may help certain adults with a substantial smoking history. Ask about eligibility.','EGFR ALK KRAS ROS1'],
+['Colorectal','#2954a1','colorectal','This cancer starts in the colon or rectum, parts of the large intestine. Some growths called polyps can become cancer over time.','Age, a family history, inflammatory bowel disease and some inherited conditions can increase risk.','Blood in stool, lasting changes in bowel habits, abdominal discomfort or unexplained weight loss may occur.','Stool tests and colonoscopy are screening options. Removing certain polyps can prevent cancer. Timing depends on personal risk.','APC KRAS MLH1 MSH2'],
+['Prostate','#64afe5','prostate','Prostate cancer starts in the small gland below the bladder that makes part of the fluid in semen.','Older age, a close relative with prostate cancer and certain inherited DNA changes can raise risk.','Early disease often has no symptoms. Difficulty urinating or a weak stream can also result from noncancerous enlargement.','Discuss the benefits and harms of a PSA blood test with a clinician. Testing can find slow-growing cancers that would never cause harm.','BRCA2 HOXB13 PTEN'],
+['Leukemia','#f0802e','leukemia','Leukemia starts in blood-forming tissue such as bone marrow. Abnormal cells can crowd out healthy blood cells.','Risks vary by type. Some past cancer treatments, high radiation exposure and certain genetic conditions can increase risk.','Unusual bruising, frequent infections, fever, tiredness or pale skin may occur.','There is no standard population screening test. Avoid tobacco and follow workplace protections around benzene. Many cases have no clear preventable cause.','BCR::ABL1 FLT3 NPM1'],
+['Childhood','#e6af23','childhood-cancers','Childhood cancers include several diseases, such as leukemia, brain tumours and lymphoma. They can behave differently from adult cancers.','Most have no known cause. A small number are linked to inherited conditions. Parents and children are not to blame.','Persistent unexplained fever, unusual bruises, a growing lump or repeated headaches with vomiting deserve medical attention.','Routine screening is uncommon for healthy children. Some children with inherited conditions need specialist monitoring.','RB1 WT1 TP53 MYCN'],
+['Cervical','#159b9c','cervical','Cervical cancer starts in the cervix, the lower part of the uterus that opens into the vagina.','Long-lasting infection with high-risk human papillomavirus (HPV) causes nearly all cases. Smoking and a weakened immune system raise risk.','There may be no early symptoms. Bleeding after sex, between periods or after menopause, or unusual discharge can occur.','HPV vaccination helps prevent cervical cancer. Screening with HPV tests or other locally recommended methods can detect risk or precancerous changes.','PIK3CA PTEN FBXW7']]
+function ribbon(i,id,h){
+let c=i===2?'#f4f6fb':data[i][1],defs='',paths=''
+function band(d,colors,x,y,X,Y){
+let key=id+defs.length
+defs+='<linearGradient id="'+key+'" x1="'+x+'%" y1="'+y+'%" x2="'+X+'%" y2="'+Y+'%">'+colors.map((n,j)=>'<stop offset="'+j/(colors.length-1)+'" stop-color="color-mix(in srgb,'+c+' '+(100-Math.abs(n))+'%,'+(n<0?(i===2?'#526079':'#240c42'):'white')+')"/>').join('')+'</linearGradient>'
+paths+='<path fill="url(#'+key+')" stroke="'+(i===2?'#8995a8':c)+'" stroke-width="'+(i===2?1.3:.3)+'" d="'+d+'"/>'
+}
+band('M54 40 Q67 3 105 3 Q145 3 156 40 L163 82 Q109 19 47 82Z',[-18,-52,-30,-5],0,0,100,20)
+band('M56 35 C39 106 157 193 208 259 L162 282 C129 221 14 126 40 73Z',[25,0,-20,-56,-10,14,-12],20,0,76,100)
+band('M154 35 C172 100 49 201 3 254 L49 286 C80 227 194 126 170 73Z',[-25,6,35,2,-15,8],0,10,100,80)
+if(i===7)paths+='<path fill="white" d="M154 35 C172 100 49 201 3 254 L25 269 C65 212 186 114 162 55Z"/>'
+return '<svg aria-hidden="true" width="'+h*.74+'" height="'+h+'" viewBox="0 0 211 290"><defs>'+defs+'</defs>'+paths+'</svg>'
+}
+const icon=d=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="'+d+'"/></svg>'
+$('tiles').innerHTML=data.map(([t],i)=>'<button class="tile">'+ribbon(i,'tile'+i,55)+t+'</button>').join('')
+const icons=['M12 2L3 6v6q1 7 9 10q8-3 9-10V6ZM12 8v5m0 3v.1','M2 12h5l3-8 4 16 3-8h5','M12 2L3 6v6q1 7 9 10q8-3 9-10V6ZM8 12l3 3 5-6','M5 2c0 12 14 8 14 20M19 2C19 14 5 10 5 22M6 5h12M6 19h12M9 9h6M9 15h6']
+function choose(i){
+let [name,c,path,desc,risk,signs,screen,genes]=data[i]
+document.getElementById('awareness').style.setProperty('--c',c)
+document.querySelectorAll('.tile').forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
+selectedRibbon=i;$('related').textContent=i===0||i===6?'Explore genomic ethics →':'Compare '+codes[i]+' with another cohort →'
+let title=i===0||i===5?name:name+(i===6?' cancers':' cancer')
+$('profile').innerHTML='<div class="intro"><div class="seal">'+ribbon(i,'seal',57)+'</div><div><h2>'+title+'</h2><p>'+desc+'</p></div></div><div class="grid">'+['Risk factors','Possible early signs','Screening and prevention','Genes researchers study'].map((t,j)=>'<div><h3 class="topic">'+icon(icons[j])+t+'</h3>'+(j<3?'<p>'+[risk,signs,screen][j]+'</p>':genes.split(' ').map(g=>'<span class="chip">'+g+'</span>').join('')+'<p class="note" style="border:0;padding:0;margin:6px 0">'+(i===5?'BCR::ABL1 is a fusion of two genes. ':'')+'Researchers study changes in these genes. Some changes are inherited and others occur in tumour cells.</p>')+'</div>').join('')+'</div><p class="note">Symptoms can have many causes. Ask a healthcare professional about new or persistent changes, even if screening is up to date. <a target="_blank" rel="noopener" href="https://www.cancer.gov/types/'+path+'">Read the NCI overview ↗</a></p>'
+}
+document.querySelectorAll('.tile').forEach((el,i)=>el.onclick=()=>choose(i));choose(0)
+$('claims').innerHTML=[
+['Cancer is always inherited.','Most cancers develop through changes in cells over a lifetime. Only some are linked to an inherited change that raises risk.'],
+['Avoiding all sugar will starve a tumour.','Healthy cells also use glucose. Cutting out sugar has not been shown to shrink cancer.'],
+['You can catch cancer from a friend.','Everyday contact such as hugging or sharing food does not spread cancer. Some infections that raise cancer risk can spread between people.'],
+['A lump always means cancer.','Many lumps are noncancerous, including fluid-filled cysts. A clinician can assess a new lump and decide whether tests are needed.'],
+['Having a cancer risk gene means cancer is certain.','Everyone has genes such as BRCA1. Certain changes in a gene can increase risk, but a higher risk is not a diagnosis.']
+].map(([q,a])=>'<details><summary>Myth · '+q+'</summary><p><b>Fact</b> — '+a+'</p></details>').join('')
+const decisions=[
+['Start training under the original agreement','Starting sooner could speed up research, but the wording may not cover this use. Check the full agreement and oversight requirements.','A fast start may skip checks on who can access the files or extract information from the model.','A large dataset can still leave groups out. Check who is represented and compare error rates.'],
+['Remove names and proceed','Removing names does not change what people agreed to.','Removing identifiers helps, but distinctive DNA patterns can sometimes be matched with other records. Restrict access and review how results are shared.','The sample stays the same. Preserve only the information needed for approved fairness checks.'],
+['Pause for ethics review and seek fresh consent where needed','Review adds time. Check the original scope, withdrawal requests and local rules. Seek new permission if required, or exclude records without an approved basis for reuse.','Use a controlled workspace, limit access and review outputs for privacy risks. Some risk can remain.','Recontact may leave out people who moved or lost access to care. Compare participation and test performance across groups.']]
+$('options').innerHTML=decisions.map(([t],i)=>'<button class="option" aria-pressed="false">'+String.fromCharCode(65+i)+' · '+t+'</button>').join('')
+document.querySelectorAll('.option').forEach((el,i)=>el.onclick=()=>{
+document.querySelectorAll('.option').forEach(b=>b.setAttribute('aria-pressed',b===el))
+$('feedback').innerHTML=['Consent','Re-identification','Fairness'].map((t,j)=>'<p><b>'+t+'</b> — '+decisions[i][j+1]+'</p>').join('')})
+function simulate(){
+let n=+$('share').value,score=90-.3*n
+$('share').setAttribute('aria-valuetext',n+' percent')
+$('results').innerHTML=[['Hospital A · '+(100-n)*10+' cases',90],['Hospital B · '+n*10+' cases ('+n+'%)',60],['Overall accuracy',score]].map(([t,v])=>'<b>'+t+' — '+v+'%</b><div class="track"><div style="width:'+v+'%"></div></div>').join('')
+}
+$('share').oninput=simulate;simulate()
+
+$('related').onclick=()=>{
+ let k=published.findIndex(r=>r[0]===codes[selectedRibbon])
+ if(k>=0&&db===published){document.getElementById('first').value=k;if(+document.getElementById('second').value===k)document.getElementById('second').value=15;analyse()}
+ openActivity(4)
+ if(db!==published)flash('Your local dataset is active. Restore TCGA to see published cohorts.')
+}
+})()
+</script></html>
