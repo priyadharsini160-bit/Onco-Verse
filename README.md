@@ -1,8 +1,12 @@
+![OncoVerse research arcade](banner.png)
+
 # OncoVerse
 
 **A browser-based cancer bioinformatics project by Priya Dharsini R**
 
 Explore cancer biology, compare public datasets and test how a change in one DNA base affects a sequence comparison. OncoVerse combines six research tools with interactive anatomy, awareness lessons and two games.
+
+[Open OncoVerse](https://priyadharsini160-bit.github.io/Onco-Verse/) · [Check the calculations](VALIDATION.md)
 
 ## Try it in two minutes
 
